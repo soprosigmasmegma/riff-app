@@ -67,7 +67,7 @@ jobs:
         run: |
           set -o pipefail
           echo "== gradle assembleRelease" | tee -a "$LOG"
-          export RIFF_VERSION_CODE=$((100 + ${{ github.run_number }}))
+          export RIFF_VERSION_CODE=$((1000 + ${{ github.run_number }}))
           export RIFF_VERSION_NAME="$(node -p "require('./package.json').version")"
           cd android
           chmod +x gradlew
