@@ -1,0 +1,28 @@
+/* Spatial audio panel (modules/spatial.js) */
+#sp3 { position: fixed; inset: 0; z-index: 2147483000 !important; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; justify-content: center; }
+#sp3[hidden] { display: none; }
+#sp3 .sp3-card { width: min(100%, 460px); max-height: 92vh; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 18px 16px calc(22px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: #1d1c28; color: #ecebf5; }
+#sp3 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+#sp3 h3 { margin: 0 0 3px; font-size: 17px; }
+#sp3 p { margin: 0; font-size: 12.5px; color: #a5a3b8; }
+html body #sp3 .sp3-switch { position: relative; flex: 0 0 52px; width: 52px; height: 30px; min-height: 30px; padding: 0; border: 0; border-radius: 15px; background: #3a3948; }
+#sp3 .sp3-switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .18s; }
+html body #sp3 .sp3-switch.on { background: linear-gradient(135deg, #ff5c8a, #8b5cf6); }
+#sp3 .sp3-switch.on::after { transform: translateX(22px); }
+#sp3 .sp3-seg { display: flex; gap: 2px; padding: 4px; margin: 0 0 12px; border-radius: 16px; background: #2a2937; }
+html body #sp3 .sp3-seg button { flex: 1 1 auto; min-width: 0; min-height: 38px; padding: 0 4px; border: 0; border-radius: 12px; background: transparent; color: inherit; font: 600 13px/1 inherit; }
+html body #sp3 .sp3-seg button.on { background: #fff; color: #16151f; }
+#sp3 .sp3-room { position: relative; width: min(100%, 220px); aspect-ratio: 1; margin: 0 auto 12px; border-radius: 24px; background: #181722; touch-action: none; }
+#sp3 .sp3-ring { position: absolute; inset: 12%; border: 1px dashed #4a4860; border-radius: 50%; }
+#sp3 .sp3-room b { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #55536c; touch-action: none; }
+#sp3 .sp3-room b.lit { background: #8b5cf6; box-shadow: 0 0 0 7px rgba(139,92,246,.25); }
+#sp3 .sp3-head { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-size: 11px; color: #a5a3b8; }
+#sp3 .sp3-head i { display: block; width: 40px; height: 40px; margin: 0 auto 4px; border-radius: 50%; background: #d8d6e6; }
+#sp3 .sp3-hint { text-align: center; margin: -4px 0 10px; }
+#sp3 label { display: flex; justify-content: space-between; font-size: 13.5px; margin: 8px 2px 2px; }
+#sp3 output { color: #a5a3b8; }
+#sp3 input[type="range"] { width: 100%; margin: 0 0 8px; accent-color: #a45fe8; }
+#sp3 .sp3-body > .sp3-seg:last-child { margin: 8px 0 0; }
+#sp3 .sp3-body[hidden] { display: none; }
+#sp3 header { margin-bottom: 0; }
+#sp3 .sp3-body { margin-top: 14px; }

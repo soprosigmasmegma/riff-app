@@ -1,0 +1,41 @@
+/* "More like this" sheet (swipe up on the player) and artist page extras */
+#riff-similar { position: fixed; inset: 0; z-index: 2147482000; display: flex; flex-direction: column; background: #0d0c12; color: #fff; transform: translateY(100%); visibility: hidden; transition: transform .28s cubic-bezier(.2,.8,.2,1), visibility 0s .28s; }
+#riff-similar.open { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+html body #riff-similar .rs-close { position: absolute; z-index: 2; right: 14px; top: calc(env(safe-area-inset-top, 0px) + 34px); width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 18px; }
+#riff-similar .rs-body { flex: 1; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + 24px); }
+#riff-similar .rs-hero { position: relative; margin: 0 -12px; padding: calc(env(safe-area-inset-top, 0px) + 88px) 16px 6px; isolation: isolate; }
+#riff-similar .rs-glow { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(36px) saturate(1.4); opacity: .6; -webkit-mask-image: linear-gradient(#000 45%, transparent); }
+#riff-similar .rs-now { display: flex; align-items: center; gap: 14px; }
+#riff-similar .rs-now > img, #riff-similar .rs-now > i { width: 104px; height: 104px; flex: 0 0 104px; border-radius: 14px; object-fit: cover; background: #24232e; box-shadow: 0 10px 28px rgba(0,0,0,.5); }
+#riff-similar .rs-now div { min-width: 0; }
+#riff-similar h3 { margin: 0 0 4px; font-size: 24px; }
+#riff-similar .rs-now p { margin: 0; font-size: 14px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body #riff-similar .rs-all { margin-top: 16px; width: 100%; height: 48px; min-height: 48px; border: 0; border-radius: 16px; background: linear-gradient(135deg, #ff5c8a, #8b5cf6); color: #fff; font-size: 15px; font-weight: 700; }
+#riff-similar .rs-all[hidden] { display: none; }
+#riff-similar h4 { margin: 22px 4px 10px; font-size: 18px; }
+#riff-similar .rs-note { margin: 18px 4px; font-size: 14px; opacity: .6; }
+#riff-similar .rs-cards, #riff-similar .rf-row { display: flex; gap: 12px; overflow-x: auto; margin: 0 -12px; padding: 0 16px 4px; scrollbar-width: none; }
+html body #riff-similar .rs-cards button { flex: 0 0 140px; width: 140px; height: auto; padding: 0; border: 0; background: transparent; color: #fff; text-align: left; }
+#riff-similar .rs-cards img, #riff-similar .rs-cards i { display: block; width: 140px; height: 140px; margin-bottom: 8px; border-radius: 14px; object-fit: cover; background: #24232e; }
+#riff-similar .rs-cards b, #riff-similar .rs-cards small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#riff-similar .rs-cards b { font-size: 14px; }
+#riff-similar .rs-cards small { font-size: 13px; opacity: .6; }
+#riff-similar .rs-group { padding: 4px 6px; border-radius: 18px; background: #17161e; }
+#riff-similar .rs-item { display: flex; align-items: center; }
+html body #riff-similar .rs-row { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: auto; min-height: 62px; padding: 7px 4px; border: 0; background: transparent; color: #fff; text-align: left; }
+html body #riff-similar .rs-row:active { opacity: .6; }
+#riff-similar .rs-row img, #riff-similar .rs-row i { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: #24232e; }
+#riff-similar .rs-row span { flex: 1; min-width: 0; }
+#riff-similar .rs-row b, #riff-similar .rs-row small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#riff-similar .rs-row b { font-size: 15px; font-weight: 600; }
+#riff-similar .rs-row small { font-size: 13px; opacity: .6; }
+html body #riff-similar .rs-add { flex: 0 0 44px; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #fff; font-size: 24px; font-weight: 300; }
+#tv-karaoke .riff-similar-hint { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 2px); transform: translateX(-50%); z-index: 6; width: 44px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3); pointer-events: none; }
+#riff-fans .rf-row { display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; }
+#riff-fans h2 { margin: 6px 2px 12px; font-size: 20px; }
+html body #riff-fans .rf-row button, html body #riff-similar .rf-row button { flex: 0 0 96px; width: 96px; height: auto; padding: 0; border: 0; background: transparent; color: #fff; font-size: 13px; }
+#riff-fans .rf-row i, #riff-similar .rf-row i { display: block; width: 96px; height: 96px; margin-bottom: 8px; border-radius: 50%; background: #24232e center / cover; }
+#riff-fans .rf-row span, #riff-similar .rf-row span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* solid top bar once scrolled, so the close button never sits on a row */
+#riff-similar::before { content: 'More like this'; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: calc(env(safe-area-inset-top, 0px) + 84px); padding: calc(env(safe-area-inset-top, 0px) + 42px) 16px 0; box-sizing: border-box; background: #0d0c12; font-size: 18px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .15s; }
+#riff-similar.scrolled::before { opacity: 1; }

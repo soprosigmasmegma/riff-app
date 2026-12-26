@@ -1,0 +1,92 @@
+/* Custom build: small tap-target fixes and light motion polish (phone only).
+   Motion uses transform/opacity only and is skipped in performance mode / reduced motion. */
+@media (max-width: 768px) {
+  /* bigger invisible hit areas, same look */
+  html body .hd-play-btn,
+  html body .hd-add-btn,
+  html body .sp-sec-open-btn,
+  html body #btn-retry-top-chart {
+    position: relative;
+  }
+  html body .hd-play-btn::before,
+  html body .hd-add-btn::before,
+  html body .sp-sec-open-btn::before,
+  html body #btn-retry-top-chart::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+  }
+  html body #btn-retry-top-chart::before { inset: -6px; }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @keyframes rpRise {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes rpPop {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* search page: tiles and first results ease in */
+  body:not(.perf) #m-search-page .msx-tile {
+    animation: rpPop 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  body:not(.perf) #m-search-page .msx-tile:nth-child(1)  { animation-delay: 0ms; }
+  body:not(.perf) #m-search-page .msx-tile:nth-child(2)  { animation-delay: 25ms; }
+  body:not(.perf) #m-search-page .msx-tile:nth-child(3)  { animation-delay: 50ms; }
+  body:not(.perf) #m-search-page .msx-tile:nth-child(4)  { animation-delay: 75ms; }
+  body:not(.perf) #m-search-page .msx-tile:nth-child(5)  { animation-delay: 100ms; }
+  body:not(.perf) #m-search-page .msx-tile:nth-child(6)  { animation-delay: 125ms; }
+  body:not(.perf) #m-search-page .msx-tile:nth-child(n+7) { animation-delay: 150ms; }
+  body:not(.perf) #m-search-page #search-results-container .track-row:nth-child(-n+8) {
+    animation: rpRise 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  body:not(.perf) #m-search-page #search-results-container .track-row:nth-child(2) { animation-delay: 20ms; }
+  body:not(.perf) #m-search-page #search-results-container .track-row:nth-child(3) { animation-delay: 40ms; }
+  body:not(.perf) #m-search-page #search-results-container .track-row:nth-child(4) { animation-delay: 60ms; }
+  body:not(.perf) #m-search-page #search-results-container .track-row:nth-child(n+5) { animation-delay: 80ms; }
+
+  /* press feedback on cards (rows are excluded: they use transform for swipe) */
+  html body .hd-card,
+  html body .hd-artist-card,
+  html body .mobile-lib-card {
+    transition: transform 120ms ease-out;
+  }
+  html body .hd-card:active,
+  html body .hd-artist-card:active {
+    transform: scale(0.97);
+  }
+
+  /* Now Playing visualizer fades in instead of popping */
+  #np-viz-m { animation: rpPop 400ms ease-out both; }
+}
+
+body.perf #np-viz-m { display: none; }
+
+/* Icon fonts ship with the app, so icons never show up as words when offline. */
+@font-face { font-family: 'Material Symbols Rounded'; font-style: normal; font-weight: 100 700; font-display: block; src: url('assets/fonts/material-symbols-rounded.woff2') format('woff2'); }
+@font-face { font-family: 'Material Symbols Outlined'; font-style: normal; font-weight: 100 700; font-display: block; src: url('assets/fonts/material-symbols-outlined.woff2') format('woff2'); }
+
+/* Bottom bar: no pop-up name labels on touch (they covered sheets and search tiles). */
+html body #mobile-nav-tooltip { display: none !important; }
+
+/* Presets sheet: the faint decorative notes showed through behind the preset names. */
+@media (max-width: 768px) { html body .presets-bg-decor { display: none !important; } }
+
+/* Settings: the fade at the end of the profile name cut into short names ("Use"). */
+@media (max-width: 768px) { html body .settings-nav-account-name { padding-right: 20px; } }
+
+/* Now Playing is always dark: in the light theme the shuffle and repeat icons turned black on it. */
+@media (max-width: 768px) {
+  html body:is(.theme-light, .light, [data-theme="light"]) #tv-karaoke #tvk-controls :is(#btn-tvk-shuffle, #btn-tvk-repeat) svg,
+  html body:is(.theme-light, .light, [data-theme="light"]) #tv-karaoke #tvk-controls :is(#btn-tvk-shuffle, #btn-tvk-repeat) svg * { color: #fff !important; }
+}
+@media (max-width: 768px) {
+  html body:is(.theme-light, .light, [data-theme="light"]) #tv-karaoke #tvk-controls :is(#btn-tvk-shuffle, #btn-tvk-repeat).active::after { background: #fff !important; }
+}
+
+/* Now Playing progress bar is revealed by clipping (cheap to redraw) instead of resized. */
+html body #tv-karaoke:not(#_):not(#_):not(#_) #tvk-mobile-prog-fill#tvk-mobile-prog-fill { width: 100% !important; clip-path: inset(0 100% 0 0); }
+html body #tv-karaoke:not(#_):not(#_):not(#_) #tvk-mobile-prog-fill#tvk-mobile-prog-fill.is-resetting-progress { transition: clip-path 260ms cubic-bezier(0.22, 1, 0.36, 1) !important; }

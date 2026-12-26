@@ -1,0 +1,26 @@
+/* Phone Now Playing views (modules/np-viz.js) */
+#np-cover-bg, #np-stage { display: none; }
+
+@media (max-width: 768px) {
+  /* The old bar visualizers no longer belong on this screen. */
+  #tv-karaoke #tvk-visualizer#tvk-visualizer,
+  body:has(#tv-karaoke:not(.hidden)) #bottom-visualizer,
+  #tv-karaoke .tvk-row:has(#btn-tvk-visualizer),
+  #tv-karaoke .tvk-row:has(#tvk-viz-style-dropdown) { display: none !important; }
+
+  /* Lyrics view: the cover drifts behind the words. */
+  #tv-karaoke.np-view-lyrics #np-cover-bg { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: #000; }
+  #np-cover-bg > div { position: absolute; inset: -25%; background: center / cover no-repeat; filter: blur(14px) saturate(1.5) brightness(.45); will-change: transform; animation: np-drift 26s ease-in-out infinite alternate; }
+  #np-cover-bg[data-move="1"] > div { animation-name: np-swirl; animation-duration: 40s; }
+  #np-cover-bg[data-move="2"] > div { animation-name: np-breathe; animation-duration: 14s; }
+
+  /* Visualizer view */
+  #tv-karaoke.np-view-viz #np-stage { display: block; position: absolute; inset: 0; z-index: 60; background: #07070a; touch-action: none; }
+  #np-stage canvas { width: 100%; height: 100%; display: block; }
+  #np-stage span { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; color: #fff; font-size: 13px; opacity: 0; pointer-events: none; }
+  #np-stage span.show { animation: np-fade 4s ease forwards; }
+}
+@keyframes np-drift { from { transform: translate3d(-8%, -5%, 0) scale(1); } to { transform: translate3d(8%, 6%, 0) scale(1.2); } }
+@keyframes np-swirl { from { transform: rotate(-14deg) scale(1.1); } to { transform: rotate(14deg) scale(1.3); } }
+@keyframes np-breathe { from { transform: scale(1); } to { transform: scale(1.28) rotate(4deg); } }
+@keyframes np-fade { 0% { opacity: 0; } 8%, 75% { opacity: 1; } 100% { opacity: 0; } }

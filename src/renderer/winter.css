@@ -1,0 +1,32 @@
+/* Winter theme (modules/winter.js). Everything hangs off html.riff-winter. */
+#riff-snow, #riff-lights { display: none; }
+
+/* Two layers of flakes that only move with transform, so the phone's GPU does the work. */
+html.riff-winter #riff-snow { display: block; position: fixed; inset: 0; z-index: 2147483646; overflow: hidden; pointer-events: none; }
+#riff-snow i { position: absolute; left: 0; right: 0; top: -400px; height: calc(100% + 400px); animation: riff-snow 14s linear infinite; will-change: transform; opacity: .55;
+  background-image: radial-gradient(circle at 40px 60px, #fff 0 2px, transparent 3px), radial-gradient(circle at 190px 150px, #fff 0 1.5px, transparent 2.5px), radial-gradient(circle at 110px 290px, #fff 0 2.5px, transparent 3.5px), radial-gradient(circle at 250px 370px, #fff 0 1.5px, transparent 2.5px);
+  background-size: 300px 400px; }
+#riff-snow i + i { animation-duration: 23s; background-position: 150px 200px; opacity: .3; }
+#riff-snow.paused i { animation-play-state: paused; }
+@keyframes riff-snow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 400px, 0); } }
+@media (prefers-reduced-motion: reduce) { html.riff-winter #riff-snow { display: none; } }
+
+/* Fairy lights above the Home screen. */
+html.riff-winter #riff-lights { display: flex; justify-content: space-between; align-items: flex-start; height: 18px; margin: 0 2px 8px; border-top: 1px solid rgba(255,255,255,.22); }
+#riff-lights b { width: 7px; height: 11px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; color: #ff5964; background: currentColor; box-shadow: 0 0 9px 1px currentColor; animation: riff-twinkle 2.4s ease-in-out infinite alternate; }
+#riff-lights b:nth-child(even) { margin-top: 4px; }
+#riff-lights b:nth-child(4n+2) { color: #ffd166; animation-delay: -.6s; }
+#riff-lights b:nth-child(4n+3) { color: #4fd18b; animation-delay: -1.2s; }
+#riff-lights b:nth-child(4n) { color: #6ec6ff; animation-delay: -1.8s; }
+@keyframes riff-twinkle { from { opacity: .45; } to { opacity: 1; } }
+
+/* Berry red buttons and icy blue marks instead of the pink-purple. */
+html.riff-winter body #riff-now button:not(#_):not(#_),
+html.riff-winter body #view-artist #artist-hero #btn-play-artist.artist-play-pill:not(#_),
+html.riff-winter body #view-playlist-detail #playlist-detail-header #btn-play-playlist.sp-hero-play-btn.artist-play-pill:not(#_),
+html.riff-winter body #riff-similar .rs-all:not(#_),
+html.riff-winter body #view-settings .effect-switch-btn:is(.active, .on, [aria-checked="true"]):not(#_) { background: linear-gradient(135deg, #e5484d, #a8173a) !important; }
+html.riff-winter body #sp-home:not(#_):not(#_) .sp-section h2::before { background: linear-gradient(#d9f1ff, #5aa9e6); }
+html.riff-winter body #sp-chart:not(#_):not(#_) .sp-card::before { color: #9fd8ff; }
+html.riff-winter body #view-settings:not(#_) #settings-nav-account:not(#_) { background: linear-gradient(120deg, rgba(229,72,77,.34), rgba(31,138,95,.34)) !important; }
+html.riff-winter body #riff-now:not([hidden]) { box-shadow: inset 0 0 0 1px rgba(217,241,255,.28); }

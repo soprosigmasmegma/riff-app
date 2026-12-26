@@ -1,0 +1,33 @@
+{
+  "appId": "io.github.rootscripts.riff.custom",
+  "appName": "Riff",
+  "webDir": "src/renderer",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK",
+      "backgroundColor": "#00000000"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "launchAutoHide": true,
+      "backgroundColor": "#000000"
+    }
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#00000000"
+  },
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "backgroundColor": "#000000"
+  }
+}

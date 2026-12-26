@@ -1,0 +1,17 @@
+/* Calmer phone panels: audio editor and the Now Playing menu. */
+@media (max-width: 768px) {
+  /* Audio editor: speed presets, then one line each for speed and pitch */
+  html body #audio-settings-modal .dial-slider-card:is(#speed-ruler-card, #pitch-ruler-card):not(#_) { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 12px; padding: 10px 14px !important; margin-bottom: 8px !important; min-height: 0 !important; }
+  html body #audio-settings-modal :is(#speed-ruler-card, #pitch-ruler-card):not(#_) .dial-ruler-wrap { display: none !important; }
+  html body #audio-settings-modal :is(#speed-ruler-card, #pitch-ruler-card):not(#_) .setting-item-top { margin: 0 !important; flex: 1; }
+  html body #audio-settings-modal :is(#speed-ruler-card, #pitch-ruler-card):not(#_) .sl-stepper-row { margin: 0 !important; width: 176px !important; flex: 0 0 176px !important; gap: 4px !important; }
+  html body #audio-settings-modal :is(#speed-ruler-card, #pitch-ruler-card):not(#_) .sl-stepper-row button { min-height: 38px !important; height: 38px !important; }
+  html body #audio-settings-modal .audio-panel .setting-item:not(#_):not(.dial-slider-card) { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 8px 14px !important; margin-bottom: 0 !important; min-height: 0 !important; }
+  html body #audio-settings-modal #link-speed-pitch-card:not(#_) { padding: 8px 14px !important; margin-bottom: 6px !important; background: transparent !important; min-height: 0 !important; }
+
+  /* Menu: lyrics tools fold away behind one row */
+  #tvk-more-menu:not(.show-lyric-tools) :is(#btn-tvk-menu-edit, #btn-tvk-menu-sync, #btn-tvk-menu-research, #btn-tvk-lyrics-mode, #btn-tvk-menu-toggle-lyrics, #tvk-menu-offset-row) { display: none !important; }
+  html body #btn-tvk-menu-lyric-tools#btn-tvk-menu-lyric-tools::after { content: '›' !important; display: block !important; position: static !important; inset: auto !important; transform-origin: center; opacity: .55 !important; visibility: visible !important; background: none !important; margin-left: auto !important; font-size: 20px; transition: transform .18s; }
+  html body #tvk-more-menu.show-lyric-tools #btn-tvk-menu-lyric-tools#btn-tvk-menu-lyric-tools::after { transform: rotate(90deg) !important; }
+  #tvk-more-menu.show-lyric-tools #btn-tvk-menu-lyric-tools { border-bottom: 1px solid rgba(255,255,255,.1); }
+}

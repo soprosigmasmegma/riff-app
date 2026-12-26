@@ -1,0 +1,521 @@
+/* Phone search page (see modules/search-page.js). Phone layout only. */
+@media (max-width: 768px) {
+  :root {
+    --msx-top: calc(env(safe-area-inset-top, 0px) + 72px);
+    --msx-bottom: calc(env(safe-area-inset-bottom, 0px) + 150px);
+  }
+
+  /* ---- retire the old drop-down pieces ---- */
+  html body #mobile-search-results-popup,
+  html body #mobile-search-backdrop,
+  html body.mobile-search-active #search-history-panel,
+  html body.mobile-search-active .search-history-panel {
+    display: none !important;
+  }
+
+  /* ---- the page ---- */
+  #m-search-page {
+    position: fixed;
+    inset: 0;
+    z-index: 8000;
+    background: var(--riff-search-page-bg, var(--md-sys-color-background-solid, #121214));
+    color: var(--md-sys-color-on-surface, #fff);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 8px, 0);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
+  }
+  #m-search-page.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+  }
+  body.perf #m-search-page,
+  body.perf #m-search-page.open {
+    transition: none;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #m-search-page { transition: none; transform: none; }
+  }
+
+  #m-search-page .msx-scroll {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: var(--msx-top);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: var(--msx-bottom);
+  }
+  #m-search-page .msx-scroll::-webkit-scrollbar { display: none; }
+  body.keyboard-open #m-search-page .msx-scroll { padding-bottom: 24px; }
+
+  /* ---- top bar (existing search box, restyled while the page is open) ---- */
+  html body .top-nav .search-box-wrapper.mobile-search-open #search-icon-btn,
+  html body .top-nav .search-box-wrapper.mobile-search-open #mobile-search-submit-btn,
+  html body .top-nav .search-box-wrapper.mobile-search-open #mobile-search-close-btn {
+    display: none !important;
+  }
+  #msx-back { display: none; }
+  html body .top-nav .search-box-wrapper.mobile-search-open #msx-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    margin: 0 0 0 -8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--md-sys-color-on-surface, #fff);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html body .top-nav .search-box-wrapper.mobile-search-open #msx-back:active {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  html body .top-nav .search-box-wrapper.mobile-search-open #search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 16px;
+  }
+  html body .top-nav .search-box-wrapper.mobile-search-open #search-clear-btn {
+    flex: 0 0 auto;
+  }
+
+  /* ---- start state: recent searches + browse tiles ---- */
+  #m-search-page .msx-start[hidden] { display: none; }
+  #m-search-page .msx-sec { padding: 8px 16px 4px; }
+  #m-search-page .msx-sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 4px;
+  }
+  #m-search-page .msx-sec-title {
+    margin: 0 0 10px;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  #m-search-page .msx-sec-head .msx-sec-title { margin-bottom: 0; }
+  #m-search-page .msx-link {
+    border: 0;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant, rgba(255, 255, 255, 0.7));
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 4px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #m-search-page .msx-recent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 4px 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #m-search-page .msx-recent:active { opacity: 0.7; }
+  #m-search-page .msx-recent-thumb {
+    position: relative;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--md-sys-color-surface-container-high-solid, #232326);
+    color: var(--md-sys-color-on-surface-variant, rgba(255, 255, 255, 0.7));
+  }
+  #m-search-page .msx-recent-thumb.round { border-radius: 50%; }
+  #m-search-page .msx-recent-thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #m-search-page .msx-recent-info { flex: 1 1 auto; min-width: 0; }
+  #m-search-page .msx-recent-title,
+  #m-search-page .msx-recent-sub {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  #m-search-page .msx-recent-title { font-size: 16px; font-weight: 600; line-height: 1.25; }
+  #m-search-page .msx-recent-sub {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--md-sys-color-on-surface-variant, rgba(255, 255, 255, 0.7));
+  }
+  #m-search-page .msx-recent-x {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border: 0;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant, rgba(255, 255, 255, 0.7));
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #m-search-page .msx-browse { padding-top: 14px; }
+  #m-search-page .msx-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #m-search-page .msx-tile {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: 108px;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    text-align: left;
+    color: #fff;
+    background: var(--tile-a);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    contain: paint;
+    transition: transform 120ms ease;
+  }
+  #m-search-page .msx-tile:active { transform: scale(0.97); }
+  #m-search-page .msx-tile-art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 72%;
+    background-position: center 30%;
+    background-size: cover;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 62%);
+    mask-image: linear-gradient(90deg, transparent, #000 62%);
+  }
+  #m-search-page .msx-tile-art.on { opacity: 1; }
+  #m-search-page .msx-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 65%);
+  }
+  #m-search-page .msx-tile-label {
+    position: absolute;
+    z-index: 1;
+    left: 12px;
+    right: 8px;
+    bottom: 11px;
+    font-size: 18px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+  }
+
+  /* ---- genre page (modules/genre-page.js) ---- */
+  body.msx-genre-open .top-nav .search-box-wrapper { visibility: hidden !important; }
+  #m-search-page .msg {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    padding-bottom: var(--msx-bottom);
+    background: var(--riff-search-page-bg, var(--md-sys-color-background-solid, #121214));
+  }
+  #m-search-page .msg { overflow-anchor: none; }
+  #m-search-page .msg[hidden] { display: none; }
+  #m-search-page .msg::-webkit-scrollbar { display: none; }
+  #m-search-page .msg-hero {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    background: var(--tile-a);
+    color: #fff;
+  }
+  #m-search-page .msg-hero-art {
+    position: absolute;
+    inset: 0;
+    background-position: center 25%;
+    background-size: cover;
+  }
+  #m-search-page .msg-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 35%, var(--riff-search-page-bg, var(--md-sys-color-background-solid, #121214)) 100%);
+  }
+  #m-search-page .msg-title {
+    position: absolute;
+    z-index: 1;
+    left: 16px;
+    right: 16px;
+    bottom: 8px;
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--md-sys-color-on-surface, #fff);
+  }
+  #m-search-page .msg-back {
+    position: absolute;
+    z-index: 3;
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+  }
+  #m-search-page .msg-actions { display: flex; gap: 10px; padding: 12px 16px 6px; }
+  #m-search-page .msg-btn {
+    flex: 1 1 0;
+    height: 46px;
+    border: 0;
+    border-radius: 23px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface, #fff);
+    background: rgba(127, 127, 127, 0.2);
+  }
+  #m-search-page .msg-btn.primary {
+    color: var(--md-sys-color-on-primary, #000);
+    background: var(--md-sys-color-primary, #fff);
+  }
+  #m-search-page .msg-btn:active, #m-search-page .msg-row:active, #m-search-page .msg-card:active { opacity: 0.7; }
+  #m-search-page .msg-sec { padding: 18px 0 0; }
+  #m-search-page .msg-sec > h2 { margin: 0 16px 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  #m-search-page .msg-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 58px;
+    padding: 4px 16px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+  #m-search-page .msg-thumb {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: rgba(127, 127, 127, 0.2);
+  }
+  #m-search-page .msg-info { flex: 1 1 auto; min-width: 0; }
+  #m-search-page .msg-name, #m-search-page .msg-sub {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  #m-search-page .msg-name { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  #m-search-page .msg-sub { font-size: 13px; color: var(--md-sys-color-on-surface-variant, rgba(255, 255, 255, 0.7)); }
+  #m-search-page .msg-more {
+    display: block;
+    margin: 6px 16px 0;
+    padding: 10px 0;
+    border: 0;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant, rgba(255, 255, 255, 0.7));
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  #m-search-page .msg-strip {
+    display: flex;
+    gap: 12px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #m-search-page .msg-strip::-webkit-scrollbar { display: none; }
+  #m-search-page .msg-card {
+    flex: 0 0 132px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+  #m-search-page .msg-card .msg-thumb { display: block; width: 132px; height: 132px; margin-bottom: 8px; border-radius: 10px; }
+  #m-search-page .msg-card.artist { flex-basis: 112px; text-align: center; }
+  #m-search-page .msg-card.artist .msg-thumb { width: 112px; height: 112px; border-radius: 50%; }
+  #m-search-page .msg-why {
+    margin: -6px 16px 8px;
+    font-size: 13px;
+    color: var(--md-sys-color-on-surface-variant, rgba(255, 255, 255, 0.7));
+  }
+  #m-search-page .msg-note {
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--md-sys-color-on-surface-variant, rgba(255, 255, 255, 0.7));
+  }
+  #m-search-page .msg-note .msg-btn { display: inline-block; flex: none; margin-top: 14px; padding: 0 24px; }
+
+  /* ---- results state ---- */
+  #m-search-page .msx-results { padding: 0; }
+  #m-search-page #search-results-container {
+    display: block;
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 8px;
+    background: transparent;
+    opacity: 1;
+    transform: none;
+  }
+  #m-search-page #search-results-container.hidden { display: none !important; }
+
+  /* Filter chips: one scrolling row of type chips, then a full-width source switch.
+     (Specific selectors + !important: mobile.css styles these chips the same way.) */
+  html body #m-search-page #search-filter-chips {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 0 8px !important;
+  }
+  html body #m-search-page .msx-chip-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 2px 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body #m-search-page .msx-chip-scroll::-webkit-scrollbar { display: none; }
+  html body #m-search-page #search-filter-chips .search-chip {
+    flex: 0 0 auto !important;
+    height: 34px !important;
+    padding: 0 14px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+  }
+
+  html body #m-search-page #search-filter-chips .search-platform-chips {
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 2px !important;
+    margin: 0 16px !important;
+    padding: 3px !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+  }
+  html body #m-search-page #search-filter-chips .search-platform-chip {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    padding: 0 4px !important;
+    gap: 6px !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+    color: var(--md-sys-color-on-surface-variant, rgba(255, 255, 255, 0.7)) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+  }
+  html body #m-search-page #search-filter-chips .search-platform-chip::after {
+    content: attr(aria-label) !important;
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0;
+    opacity: 1 !important;
+    transform: none !important;
+    background: none !important;
+    border: 0 !important;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  /* inactive sources show only their icon; the active one shows its name too */
+  html body #m-search-page #search-filter-chips .search-platform-chip:not(.active) { flex: 0 0 52px !important; }
+  html body #m-search-page #search-filter-chips .search-platform-chip:not(.active)::after { display: none !important; }
+  html body #m-search-page #search-filter-chips .search-platform-chip.active {
+    flex: 1 1 auto !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: var(--md-sys-color-on-surface, #fff) !important;
+  }
+  html body:is(.light, .theme-light, [data-theme="light"]) #m-search-page #search-filter-chips .search-platform-chips {
+    background: rgba(0, 0, 0, 0.06) !important;
+  }
+  html body:is(.light, .theme-light, [data-theme="light"]) #m-search-page #search-filter-chips .search-platform-chip {
+    background: transparent !important;
+    color: rgba(0, 0, 0, 0.65) !important;
+  }
+  html body:is(.light, .theme-light, [data-theme="light"]) #m-search-page #search-filter-chips .search-platform-chip.active {
+    background: rgba(0, 0, 0, 0.12) !important;
+    color: #000 !important;
+  }
+
+  #m-search-page #search-spotify-top { padding: 4px 16px 0; margin: 0; }
+  #m-search-page .section-sub-header { margin: 14px 0 8px; padding: 0; }
+  #m-search-page .section-sub-header h3 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  #m-search-page #search-tracks-list { margin: 0; padding: 0 16px; }
+  #m-search-page #search-top-songs-list { margin: 0; }
+  #m-search-page #search-artist-card-container,
+  #m-search-page #search-albums-container,
+  #m-search-page #search-playlists-container { padding: 0 16px; }
+
+  /* long lists: skip layout/paint of rows that are off-screen */
+  #m-search-page #search-tracks-list > .track-row,
+  #m-search-page #search-tracks-list > .tracks-list-item {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 58px;
+  }
+}

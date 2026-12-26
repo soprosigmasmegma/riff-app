@@ -1,0 +1,104 @@
+/* Phone backdrop: blurred, drifting cover behind every page (see modules/backdrop.js).
+   Only transform + opacity animate. No live blur filters. */
+@media (max-width: 768px) {
+  /* The container is the existing #cover-bg: full screen instead of the old top-gradient. */
+  html body.cover-bg-on.riff-backdrop-on #cover-bg {
+    top: 0 !important;
+    height: 100dvh !important;
+    opacity: 1 !important;
+    background: none !important;
+    contain: strict !important;
+  }
+
+  /* readability scrim: cover colour at the top, fading into the page colour towards the bottom */
+  html body.cover-bg-on.riff-backdrop-on #cover-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--md-sys-color-background-solid, #121214) 10%, transparent) 0%,
+      color-mix(in srgb, var(--md-sys-color-background-solid, #121214) 55%, transparent) 38%,
+      color-mix(in srgb, var(--md-sys-color-background-solid, #121214) 88%, transparent) 72%,
+      var(--md-sys-color-background-solid, #121214) 100%
+    );
+  }
+
+  #cover-bg .rb-slot {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    transition: opacity 900ms ease, visibility 0s linear 900ms;
+  }
+  #cover-bg .rb-slot.on {
+    opacity: var(--cover-bg-brightness, 0.55);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  #cover-bg .rb-base,
+  #cover-bg .rb-blob {
+    position: absolute;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  #cover-bg .rb-base { inset: 0; }
+
+  /* soft round blobs; the mask is static (rasterised once with the layer), only transform animates */
+  #cover-bg .rb-blob {
+    width: max(130vw, 70dvh);
+    height: max(130vw, 70dvh);
+    border-radius: 50%;
+    -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-play-state: paused;
+    backface-visibility: hidden;
+  }
+  #cover-bg .rb-b1 { top: -28%; left: -40%; opacity: 0.95; animation-name: rbDrift1; animation-duration: calc(var(--cover-bg-speed, 24s) * 1.2); }
+  #cover-bg .rb-b2 { top: 12%; right: -55%; opacity: 0.8; animation-name: rbDrift2; animation-duration: calc(var(--cover-bg-speed, 24s) * 1.55); }
+  #cover-bg .rb-b3 { bottom: -35%; left: -25%; opacity: 0.7; animation-name: rbDrift3; animation-duration: calc(var(--cover-bg-speed, 24s) * 1.9); }
+
+  @keyframes rbDrift1 {
+    from { transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1); }
+    to   { transform: translate3d(14%, 9%, 0) rotate(40deg) scale(1.18); }
+  }
+  @keyframes rbDrift2 {
+    from { transform: translate3d(8%, 6%, 0) rotate(0deg) scale(1.1); }
+    to   { transform: translate3d(-16%, -8%, 0) rotate(-50deg) scale(0.92); }
+  }
+  @keyframes rbDrift3 {
+    from { transform: translate3d(-8%, 8%, 0) rotate(20deg) scale(0.95); }
+    to   { transform: translate3d(16%, -10%, 0) rotate(-30deg) scale(1.2); }
+  }
+
+  /* only the visible slot animates, and only when drift is on and the app is in the foreground */
+  html body.cover-bg-drift:not(.perf):not(.doc-hidden):not(.app-paused) #cover-bg .rb-slot.on .rb-blob {
+    animation-play-state: running;
+    will-change: transform;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #cover-bg .rb-blob { animation: none !important; }
+  }
+
+  /* light theme: the cover colours are only a gentle wash */
+  html body.cover-bg-on.riff-backdrop-on:is(.theme-light, .light, [data-theme="light"]) #cover-bg .rb-slot.on {
+    opacity: calc(var(--cover-bg-brightness, 0.55) * 0.75);
+  }
+
+  /* the phone search page shows the backdrop instead of a solid colour */
+  html body.cover-bg-on.riff-backdrop-on.mobile-search-active #m-search-page {
+    background: transparent;
+  }
+  html body.cover-bg-on.riff-backdrop-on.mobile-search-active #main-content {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
