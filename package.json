@@ -1,6 +1,6 @@
 {
   "name": "riff",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "main": "src/main/main.js",
   "bin": {
     "riff": "src/main/cli.js"
