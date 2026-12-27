@@ -2005,6 +2005,12 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
     }
   });
 
+  // Levelling had no switch before 0.5.0, so a stored "off" was only the old default.
+  if (!localStorage.getItem('riff_norm_v2')) {
+    localStorage.setItem('riff_norm_v2', '1');
+    localStorage.removeItem('riff_audio_normalize');
+  }
+
   var toggleNormalize = document.getElementById('toggle-normalize');
   if (toggleNormalize) {
     const isNorm = localStorage.getItem('riff_audio_normalize') !== '0';
