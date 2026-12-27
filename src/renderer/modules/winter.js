@@ -17,12 +17,9 @@
   }
 
   // One seamless 384px tile of flakes, drawn once: soft dots, plus a few crystals up close.
-  function flakes(count, size, crystals) {
-    var side = 384, k = 2, c = document.createElement('canvas');
-    c.width = c.height = side * k;
-    var g = c.getContext('2d'), seed = count * 97;
+  function flakes(g, side, count, size, crystals) {
+    var seed = count * 97;
     function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    g.scale(k, k);
     g.lineCap = 'round';
     for (var i = 0; i < count; i++) {
       var x = 14 + rand() * (side - 28), y = 14 + rand() * (side - 28), r = size * (0.6 + rand() * 0.8), alpha = 0.55 + rand() * 0.45;
@@ -45,6 +42,17 @@
         g.beginPath(); g.arc(x, y, r * 1.8, 0, Math.PI * 2); g.fill();
       }
     }
+  }
+  // All three flake sizes share one picture, so only one full-screen layer has to move.
+  function tile() {
+    var side = 384, k = 2, c = document.createElement('canvas');
+    c.width = c.height = side * k;
+    var g = c.getContext('2d');
+    g.scale(k, k);
+    [[46, 1.1, 0, 0.55], [22, 2, 0, 0.7], [7, 4.2, 1, 0.8]].forEach(function (layer) {
+      g.globalAlpha = layer[3];
+      flakes(g, side, layer[0], layer[1], layer[2]);
+    });
     return c.toDataURL();
   }
 
@@ -77,11 +85,8 @@
     snow.setAttribute('aria-hidden', 'true');
     var wall = document.getElementById('cover-bg');
     document.body.insertBefore(snow, wall ? wall.nextSibling : document.body.firstChild);
-    [[46, 1.1, 0], [22, 2, 0], [7, 4.2, 1]].forEach(function (layer) {
-      var sway = snow.appendChild(document.createElement('div'));
-      var fall = sway.appendChild(document.createElement('i'));
-      fall.style.backgroundImage = 'url(' + flakes(layer[0], layer[1], layer[2]) + ')';
-    });
+    var fall = snow.appendChild(document.createElement('i'));
+    fall.style.backgroundImage = 'url(' + tile() + ')';
 
     var home = document.getElementById('sp-home');
     if (home) home.insertBefore(garland(), home.firstChild);

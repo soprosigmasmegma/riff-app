@@ -1,17 +1,12 @@
 /* Winter theme (modules/winter.js). Everything hangs off html.riff-winter. */
 #riff-snow, #riff-lights { display: none; }
 
-/* Three depths of flakes. Each layer falls exactly one tile while swaying, transforms only. */
+/* Falling snow: one layer moves exactly one tile while swaying, transforms only. */
 html.riff-winter #riff-snow { display: block; position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
-#riff-snow div { position: absolute; inset: 0 -20px; animation: riff-sway 7s ease-in-out infinite alternate; }
-#riff-snow i { position: absolute; left: 0; right: 0; top: -384px; bottom: 0; background-size: 384px 384px; animation: riff-snow 34s linear infinite; will-change: transform; opacity: .5; }
-#riff-snow div:nth-child(2) { animation-duration: 5.5s; animation-delay: -2s; }
-#riff-snow div:nth-child(2) i { animation-duration: 22s; opacity: .7; }
-#riff-snow div:nth-child(3) { animation-duration: 4.5s; animation-delay: -1s; }
-#riff-snow div:nth-child(3) i { animation-duration: 15s; opacity: .8; }
-#riff-snow.paused :is(div, i) { animation-play-state: paused; }
-@keyframes riff-snow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 384px, 0); } }
-@keyframes riff-sway { from { transform: translate3d(-14px, 0, 0); } to { transform: translate3d(14px, 0, 0); } }
+#riff-snow i { position: absolute; left: -20px; right: -20px; top: -384px; bottom: 0; background-size: 384px 384px; animation: riff-snow 22s linear infinite; will-change: transform; }
+#riff-snow.paused i { animation-play-state: paused; }
+/* fall and sway in one animation on one layer: full-screen moving layers are what cost frames */
+@keyframes riff-snow { 0% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(14px, 96px, 0); } 75% { transform: translate3d(-14px, 288px, 0); } 100% { transform: translate3d(0, 384px, 0); } }
 @media (prefers-reduced-motion: reduce) { html.riff-winter #riff-snow { display: none; } }
 
 /* Fairy lights strung across the whole screen. */
