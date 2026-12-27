@@ -89,10 +89,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ver="$(node -p "require('./package.json').version")"
+          awk -v h="## $ver" '$0==h{f=1} f' CHANGELOG.md > /tmp/changes.md
+          [ -s /tmp/changes.md ] || { echo "Add a '## $ver' section to CHANGELOG.md" | tee -a "$LOG"; exit 1; }
+          { echo "Riff $ver, build ${GITHUB_SHA::7}, run ${{ github.run_number }}. Open Riff.apk on the phone to install."; echo; cat /tmp/changes.md; } > /tmp/notes.md
           gh release delete riff-latest --cleanup-tag --yes 2>/dev/null || true
           gh release create riff-latest Riff.apk --prerelease --target "$GITHUB_SHA" \
             --title "Riff (latest build)" \
-            --notes "Riff $ver, build ${GITHUB_SHA::7}, run ${{ github.run_number }}. Open Riff.apk on the phone to install."
+            --notes-file /tmp/notes.md
 
       - name: Publish the build log to the ci-log branch
         if: always()

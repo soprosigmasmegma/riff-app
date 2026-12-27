@@ -1,0 +1,22 @@
+# Riff change log
+
+Newest first. Every version needs a section here or the build fails. The app shows these lines in its update pop-up.
+
+## 0.4.1
+- The update pop-up now lists what's new
+- "Check for updates" shows this list when you're already up to date
+
+## 0.4.0
+- One consistent style across screens, with a shared accent colour
+- Colourful headers for Liked Songs and My files
+- New look for the equalizer, sleep timer, playlist and song menus
+
+## 0.3.9
+- Softer snow that falls behind the buttons and cards
+- Fairy lights now hang on a string
+
+## 0.3.8
+- Riff asks to update when a new version is out
+
+## 0.3.7
+- Winter theme (Settings > Theme)
