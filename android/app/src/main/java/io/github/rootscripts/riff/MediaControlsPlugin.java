@@ -7,6 +7,8 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.IntentFilter;
 import android.app.usage.UsageStatsManager;
 import android.content.Context;
 import android.content.Intent;
@@ -78,7 +80,15 @@ public class MediaControlsPlugin extends Plugin {
     private Bitmap artwork;
     static final String CUSTOM_SHUFFLE = "io.github.rootscripts.riff.SHUFFLE";
     static final String CUSTOM_REPEAT = "io.github.rootscripts.riff.REPEAT";
+    static final String CUSTOM_LIKE = "io.github.rootscripts.riff.LIKE";
     private boolean shuffle;
+    private boolean liked;
+    // Headphones unplugged or Bluetooth gone: pause instead of carrying on through the speaker.
+    private final BroadcastReceiver noisy = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) {
+            if (playing) send("pause", -1);
+        }
+    };
     private String repeat = "off";
     private PowerManager.WakeLock wakeLock;
     private WifiManager.WifiLock wifiLock;
@@ -106,6 +116,8 @@ public class MediaControlsPlugin extends Plugin {
             ctx.getSystemService(NotificationManager.class).createNotificationChannel(channel);
         }
         try { ctx.getSystemService(NotificationManager.class).cancel(ISLAND_ID); } catch (Exception ignored) {}
+        ContextCompat.registerReceiver(ctx.getApplicationContext(), noisy,
+                new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED);
         session = new MediaSessionCompat(ctx, "Riff");
         session.setCallback(new MediaSessionCompat.Callback() {
             @Override public void onPlay() { start("play"); }
@@ -115,7 +127,8 @@ public class MediaControlsPlugin extends Plugin {
             @Override public void onSkipToPrevious() { start("prev"); }
             @Override public void onSeekTo(long pos) { send("seek", pos / 1000.0); }
             @Override public void onCustomAction(String action, android.os.Bundle extras) {
-                if (CUSTOM_SHUFFLE.equals(action)) send("shuffle", -1);
+                if (CUSTOM_LIKE.equals(action)) send("like", -1);
+                else if (CUSTOM_SHUFFLE.equals(action)) send("shuffle", -1);
                 else if (CUSTOM_REPEAT.equals(action)) send("repeat", -1);
             }
         });
@@ -157,6 +170,7 @@ public class MediaControlsPlugin extends Plugin {
         boolean loading = !nowPlaying && Boolean.TRUE.equals(call.getBoolean("loading", false));
         rate = call.getFloat("rate", 1f);
         shuffle = Boolean.TRUE.equals(call.getBoolean("shuffle", false));
+        liked = Boolean.TRUE.equals(call.getBoolean("liked", false));
         repeat = call.getString("repeat", "off");
         if (!"all".equals(repeat) && !"one".equals(repeat)) repeat = "off";
         islandMode = call.getString("island", "auto");
@@ -184,6 +198,8 @@ public class MediaControlsPlugin extends Plugin {
                 .setState(nowPlaying ? PlaybackStateCompat.STATE_PLAYING
                                 : loading ? PlaybackStateCompat.STATE_BUFFERING : PlaybackStateCompat.STATE_PAUSED,
                         positionMs, nowPlaying ? rate : 0f)
+                .addCustomAction(new PlaybackStateCompat.CustomAction.Builder(CUSTOM_LIKE,
+                        liked ? "Remove from Liked" : "Like", liked ? R.drawable.ic_heart_on : R.drawable.ic_heart_off).build())
                 .addCustomAction(new PlaybackStateCompat.CustomAction.Builder(CUSTOM_SHUFFLE,
                         shuffle ? "Shuffle on" : "Shuffle off", shuffle ? R.drawable.ic_shuffle_on : R.drawable.ic_shuffle_off).build())
                 .addCustomAction(new PlaybackStateCompat.CustomAction.Builder(CUSTOM_REPEAT, repeatLabel(), repeatIcon()).build())
@@ -360,6 +376,12 @@ public class MediaControlsPlugin extends Plugin {
             try { ctx.getSystemService(NotificationManager.class).notify(NOTIFICATION_ID, notification); } catch (Exception ignored) {}
         }
         scheduleIsland();
+        pushWidget();
+    }
+
+    void pushWidget() {
+        boolean live = notification != null && session != null && session.isActive() && !title.isEmpty();
+        RiffWidget.push(getContext(), title, artist, artwork, live && playing, liked, live);
     }
 
     // Called while the activity is still on screen but about to leave it: the last safe moment
@@ -407,13 +429,14 @@ public class MediaControlsPlugin extends Plugin {
                 .setShowWhen(false)
                 .setSilent(true)
                 .setOngoing(playing)
-                .addAction(shuffle ? R.drawable.ic_shuffle_on : R.drawable.ic_shuffle_off, shuffle ? "Shuffle on" : "Shuffle off",
-                        PlaybackService.intent(ctx, PlaybackService.ACTION_SHUFFLE, 5))
+                .addAction(liked ? R.drawable.ic_heart_on : R.drawable.ic_heart_off, liked ? "Remove from Liked" : "Like",
+                        PlaybackService.intent(ctx, PlaybackService.ACTION_LIKE, 8))
                 .addAction(android.R.drawable.ic_media_previous, "Previous", PlaybackService.intent(ctx, PlaybackService.ACTION_PREV, 1))
                 .addAction(playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, playing ? "Pause" : "Play",
                         PlaybackService.intent(ctx, PlaybackService.ACTION_TOGGLE, 2))
                 .addAction(android.R.drawable.ic_media_next, "Next", PlaybackService.intent(ctx, PlaybackService.ACTION_NEXT, 3))
-                .addAction(repeatIcon(), repeatLabel(), PlaybackService.intent(ctx, PlaybackService.ACTION_REPEAT, 6))
+                .addAction(shuffle ? R.drawable.ic_shuffle_on : R.drawable.ic_shuffle_off, shuffle ? "Shuffle on" : "Shuffle off",
+                        PlaybackService.intent(ctx, PlaybackService.ACTION_SHUFFLE, 5))
                 .setStyle(new androidx.media.app.NotificationCompat.MediaStyle()
                         .setMediaSession(session.getSessionToken())
                         .setShowActionsInCompactView(1, 2, 3));
@@ -597,6 +620,7 @@ public class MediaControlsPlugin extends Plugin {
         releaseLocks();
         Context ctx = getContext();
         if (session != null) session.setActive(false);
+        pushWidget();
         try { ctx.stopService(new Intent(ctx, PlaybackService.class)); } catch (Exception ignored) {}
         try { ctx.getSystemService(NotificationManager.class).cancel(NOTIFICATION_ID); } catch (Exception ignored) {}
         islandWanted = null;
@@ -608,6 +632,7 @@ public class MediaControlsPlugin extends Plugin {
     @Override
     protected void handleOnDestroy() {
         shutdown();
+        try { getContext().getApplicationContext().unregisterReceiver(noisy); } catch (Exception ignored) {}
         if (session != null) session.release();
         artLoader.shutdownNow();
         if (instance == this) instance = null;

@@ -1967,9 +1967,9 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
 
     localStorage.setItem('riff_hq_enabled', '0');
     updateHqRouting();
-    localStorage.setItem('riff_audio_normalize', '0');
+    localStorage.removeItem('riff_audio_normalize');
     const toggleNorm = document.getElementById('toggle-normalize');
-    if (toggleNorm) toggleNorm.classList.remove('active');
+    if (toggleNorm) toggleNorm.classList.add('active');
     if (typeof resetLevelWatcher === 'function') resetLevelWatcher();
     if (audioEngine && typeof audioEngine.setNormalizeGainDb === 'function') {
       audioEngine.setNormalizeGainDb(0);
@@ -2007,7 +2007,7 @@ window.verifyAndApplyPromocode = verifyAndApplyPromocode;
 
   var toggleNormalize = document.getElementById('toggle-normalize');
   if (toggleNormalize) {
-    const isNorm = localStorage.getItem('riff_audio_normalize') === '1';
+    const isNorm = localStorage.getItem('riff_audio_normalize') !== '0';
     toggleNormalize.classList.toggle('active', isNorm);
     toggleNormalize.addEventListener('click', () => {
       const active = !toggleNormalize.classList.contains('active');

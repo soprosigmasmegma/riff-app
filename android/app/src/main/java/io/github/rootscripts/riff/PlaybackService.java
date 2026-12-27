@@ -22,6 +22,7 @@ public class PlaybackService extends Service {
     static final String ACTION_DISMISS = "io.github.rootscripts.riff.DISMISS";
     static final String ACTION_SHUFFLE = "io.github.rootscripts.riff.SHUFFLE_BUTTON";
     static final String ACTION_REPEAT = "io.github.rootscripts.riff.REPEAT_BUTTON";
+    static final String ACTION_LIKE = "io.github.rootscripts.riff.LIKE_BUTTON";
     static final String ACTION_ISLAND_DISMISSED = "io.github.rootscripts.riff.ISLAND_DISMISSED";
     static final String EXTRA_FOREGROUND = "foreground";
     static final long PAUSED_FOREGROUND_MS = 10 * 60 * 1000;
@@ -60,6 +61,7 @@ public class PlaybackService extends Service {
         }
         else if (ACTION_NEXT.equals(action) && plugin != null) plugin.start("next");
         else if (ACTION_PREV.equals(action) && plugin != null) plugin.start("prev");
+        else if (ACTION_LIKE.equals(action) && plugin != null) plugin.send("like", -1);
         else if (ACTION_SHUFFLE.equals(action) && plugin != null) plugin.send("shuffle", -1);
         else if (ACTION_REPEAT.equals(action) && plugin != null) plugin.send("repeat", -1);
         else if (ACTION_DISMISS.equals(action)) { stopSelf(); return START_NOT_STICKY; }

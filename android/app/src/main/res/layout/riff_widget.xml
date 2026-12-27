@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_bg" android:orientation="horizontal" android:gravity="center_vertical" android:padding="12dp">
+    <ImageView android:id="@+id/w_art" android:layout_width="86dp" android:layout_height="86dp" android:scaleType="fitCenter" android:src="@mipmap/ic_launcher" android:contentDescription="Cover" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+        <TextView android:id="@+id/w_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" android:text="Riff" />
+        <TextView android:id="@+id/w_artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textColor="#B3FFFFFF" android:textSize="12sp" android:text="Tap to start listening" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+            <FrameLayout android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1">
+                <ImageView android:id="@+id/w_like" android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="center" android:padding="8dp" android:src="@drawable/ic_heart_off" android:contentDescription="Like" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1">
+                <ImageView android:id="@+id/w_prev" android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="center" android:padding="8dp" android:src="@drawable/ic_w_prev" android:contentDescription="Previous" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1">
+                <ImageView android:id="@+id/w_play" android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="center" android:padding="8dp" android:src="@drawable/ic_w_play" android:contentDescription="Play or pause" android:background="@drawable/w_round" />
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1">
+                <ImageView android:id="@+id/w_next" android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="center" android:padding="8dp" android:src="@drawable/ic_w_next" android:contentDescription="Next" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

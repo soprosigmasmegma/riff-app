@@ -2,6 +2,12 @@
 
 Newest first. Every version needs a section here or the build fails. The app shows these lines in its update pop-up.
 
+## 0.5.0
+- Heart button on the notification and lock screen
+- Music pauses when headphones or Bluetooth disconnect
+- New home screen widget with cover, like and playback buttons
+- Volume levelling is on, with a switch in Settings next to Crossfade
+
 ## 0.4.1
 - The update pop-up now lists what's new
 - "Check for updates" shows this list when you're already up to date

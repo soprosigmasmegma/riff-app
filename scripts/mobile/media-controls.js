@@ -54,6 +54,7 @@ module.exports = function attachMediaControls(electronAPI) {
       loading,
       rate: Number.isFinite(a.playbackRate) && a.playbackRate > 0 ? a.playbackRate : 1,
       shuffle: !!st.isShuffle,
+      liked: typeof window.isTrackFavorited === 'function' && !!window.isTrackFavorited(t),
       repeat: st.repeatMode || (st.isRepeat ? 'one' : 'off'),
       island: islandMode(),
     }).catch(() => {});
@@ -163,6 +164,8 @@ module.exports = function attachMediaControls(electronAPI) {
         } else if (action === 'seek' && Number.isFinite(position) && a) {
           a.currentTime = Math.max(0, position);
           send();
+        } else if (action === 'like') {
+          if (st.currentTrack && typeof window.toggleFavoriteTrack === 'function') window.toggleFavoriteTrack(st.currentTrack);
         } else if (action === 'shuffle' && window.el && window.el.btnShuffle) {
           window.el.btnShuffle.click();
         } else if (action === 'repeat' && window.el && window.el.btnRepeat) {
@@ -227,6 +230,7 @@ module.exports = function attachMediaControls(electronAPI) {
       if (!interruptSync && wasPlayingOnInterrupt) userPaused = true;
     });
     window.addEventListener('riff:mobile-loading', send);
+    window.addEventListener('riff:favorites', scheduleUpdate);
     a.addEventListener('timeupdate', () => {
       if (Date.now() - lastPositionPushAt >= 5000) scheduleUpdate();
     });

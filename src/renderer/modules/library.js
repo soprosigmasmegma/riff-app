@@ -64,6 +64,7 @@ window.HomeCache = HomeCache;
       state.favorites = favorites;
       if (typeof invalidateFavoritesIndex === 'function') invalidateFavoritesIndex();
       localStorage.setItem('devsize_favorites', JSON.stringify(state.favorites));
+    window.dispatchEvent(new Event('riff:favorites'));
     }
     let playlistsChanged = false;
     for (const pl of state.playlists) {
@@ -239,6 +240,7 @@ window.HomeCache = HomeCache;
 
       if (updateArr(state.history)) localStorage.setItem('devsize_history', JSON.stringify(state.history));
       if (updateArr(state.favorites)) localStorage.setItem('devsize_favorites', JSON.stringify(state.favorites));
+    window.dispatchEvent(new Event('riff:favorites'));
       if (updateArr(state.queue)) renderQueueView();
 
       if (Array.isArray(state.playlists)) {
@@ -1210,6 +1212,7 @@ window.HomeCache = HomeCache;
 
     if (state.favorites.length === 0) window.__riffAllowEmptyClear = true;
     localStorage.setItem('devsize_favorites', JSON.stringify(state.favorites));
+    window.dispatchEvent(new Event('riff:favorites'));
     window.__riffAllowEmptyClear = false;
     if (typeof window.flushSync === 'function') window.flushSync();
     const isFavNow = !exists;
@@ -1729,6 +1732,7 @@ window.HomeCache = HomeCache;
         action: () => {
           rescanTracksToCurrentPlatform(state.favorites, 'Liked Songs', () => {
             localStorage.setItem('devsize_favorites', JSON.stringify(state.favorites));
+    window.dispatchEvent(new Event('riff:favorites'));
             if (state.currentView === 'favorites') renderFavoritesView();
           });
         }
@@ -4134,6 +4138,7 @@ window.HomeCache = HomeCache;
       state.favorites = displayed.slice();
       invalidateFavoritesIndex();
       localStorage.setItem('devsize_favorites', JSON.stringify(state.favorites));
+    window.dispatchEvent(new Event('riff:favorites'));
       el.favoritesTracksList._lastStartIndex = -1;
       el.favoritesTracksList._lastEndIndex = -1;
       if (el.favoritesSubtitle) {
@@ -9323,6 +9328,7 @@ window.getNormalizedFavTrackKey = getNormalizedFavTrackKey;
 window.isSameFavoriteTrack = isSameFavoriteTrack;
 window.isTrackFavorited = isTrackFavorited;
 window.toggleFavorite = toggleFavorite;
+window.isTrackFavorited = isTrackFavorited;
 window.renderFavoritesView = renderFavoritesView;
 window.renderHistoryView = renderHistoryView;
 window.renderLocalFiles = renderLocalFiles;
