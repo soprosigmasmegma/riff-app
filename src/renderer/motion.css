@@ -1,0 +1,13 @@
+/* Press and open animations for everything you can tap. Only transform and opacity move, so it stays smooth. */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  /* "scale" is its own property, so it never fights a transform that positions the element. */
+  :is(button, [role="button"], .mobile-menu-item, .mts-quick-tile, .mts-action-row, .track-row, .sp-tile, .sp-card, .playlist-card, .album-card, .msx-tile, .settings-nav-btn, label[for]) { transition-property: scale, opacity, background-color, color, border-color, transform; transition-duration: .22s, .2s, .2s, .2s, .2s, .26s; transition-timing-function: cubic-bezier(.3, 1.5, .5, 1), ease, ease, ease, ease, cubic-bezier(.2, .8, .2, 1); }
+  :is(button, [role="button"], .mts-quick-tile, .sp-tile, .msx-tile, .album-card, .playlist-card):active { scale: .93; transition-duration: .06s; }
+  :is(.mobile-menu-item, .mts-action-row, .track-row, .sp-card, .settings-nav-btn):active { scale: .975; transition-duration: .06s; }
+}
+
+/* Pages that used to appear in one jump now slide up. */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  #riff-update > div, #sp3:not([hidden]) .sp3-card { animation: riff-rise .26s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes riff-rise { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+}

@@ -2,6 +2,11 @@
 
 Newest first. Every version needs a section here or the build fails. The app shows these lines in its update pop-up.
 
+## 0.5.3
+- Less of a pause when a menu opens
+- Buttons, cards and rows now shrink briefly when you press them
+- The update pop-up and spatial audio slide up instead of appearing suddenly
+
 ## 0.5.2
 - Smoother opening of playlists, menus and tabs
 - Removed the frosted-glass blur on phones, which was costly to redraw

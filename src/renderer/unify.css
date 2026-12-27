@@ -19,7 +19,7 @@ html.riff-winter { --riff-a: #e5484d; --riff-b: #a8173a; }
   html body #view-local .artist-hero-backdrop::after { background: linear-gradient(150deg, #2dd4bf, #2563eb 60%, var(--riff-b)); }
 
   /* Albums and folder cards */
-  html body #view-albums [class*="card"] [class*="cover"]:not(:has(img)), html body #view-albums [class*="folder"][class*="cover"] { background: linear-gradient(140deg, #2563eb, var(--riff-b) 55%, var(--riff-a)) !important; border-radius: 26px !important; color: #fff !important; }
+  html body #view-albums [class*="folder"][class*="cover"] { background: linear-gradient(140deg, #2563eb, var(--riff-b) 55%, var(--riff-a)) !important; border-radius: 26px !important; color: #fff !important; }
 
   /* Equalizer: accent sliders in cards. */
   html body .eq-row:not(#_) { background: var(--riff-card) !important; border-radius: 18px !important; margin-bottom: 8px; }

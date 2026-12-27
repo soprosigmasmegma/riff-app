@@ -4,7 +4,7 @@
 @media (max-width: 768px) {
   /* The old bar visualizers no longer belong on this screen. */
   #tv-karaoke #tvk-visualizer#tvk-visualizer,
-  body:has(#tv-karaoke:not(.hidden)) #bottom-visualizer,
+  html body.np-player-open #bottom-visualizer#bottom-visualizer:not(#_),
   #tv-karaoke .tvk-row:has(#btn-tvk-visualizer),
   #tv-karaoke .tvk-row:has(#tvk-viz-style-dropdown) { display: none !important; }
 

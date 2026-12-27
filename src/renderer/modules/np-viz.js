@@ -448,6 +448,8 @@
 
   // Keeps the views in step when the player closes or lyrics are toggled by their own button.
   function sync() {
+    // a class instead of body:has(), which made every menu restyle the whole app
+    document.body.classList.toggle('np-player-open', isOpen());
     if (!isOpen()) { if (view) { view = 0; root().classList.remove('np-view-lyrics', 'np-view-viz'); if (raf) { cancelAnimationFrame(raf); raf = 0; } } return; }
     if (view === 2) { run(); return; }
     var on = lyricsShown();
