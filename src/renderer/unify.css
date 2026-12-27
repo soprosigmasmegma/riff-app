@@ -1,0 +1,54 @@
+/* One look for every screen: the same accent, sheet shape, card shape and headings. Loaded last. */
+:root { --riff-a: #ff5c8a; --riff-b: #8b5cf6; --riff-grad: linear-gradient(135deg, var(--riff-a), var(--riff-b)); --riff-card: #1a1923; }
+html.riff-winter { --riff-a: #e5484d; --riff-b: #a8173a; }
+
+@media (max-width: 768px) {
+  /* Bottom sheets: rounder, with a soft accent glow along the top. */
+  html body :is(.audio-menu-card, .dialog-card, #mobile-track-sheet, #mobile-more-menu):not(#_):not(#_) { border-radius: 30px 30px 0 0 !important; background-color: #121118 !important; background-image: radial-gradient(120% 130px at 15% 0, color-mix(in srgb, var(--riff-b) 30%, transparent), transparent), radial-gradient(90% 110px at 95% 0, color-mix(in srgb, var(--riff-a) 20%, transparent), transparent) !important; background-repeat: no-repeat !important; }
+
+  /* Headings */
+  html body :is(.dialog-card h2, .dialog-card h3, .audio-menu-card h2, .audio-menu-card h3, #search-view h2, .msx-sec-title) { font-family: Unbounded, "Google Sans", var(--font-family) !important; font-weight: 700 !important; letter-spacing: -.01em; }
+
+  /* Main and on-state buttons */
+  html body :is(.artist-play-pill, #_x):not(#_):not(#_):not(#_) { background: var(--riff-grad) !important; color: #fff !important; border: 0 !important; }
+  html body .artist-play-pill:not(#_):not(#_):not(#_) * { color: #fff !important; fill: currentColor; }
+  html body .dialog-card :is(.btn-filled-pill, .btn-primary-pill, .btn-pill-primary):not(#_) { background: var(--riff-grad) !important; color: #fff !important; }
+
+  /* Liked songs and My files: coloured instead of grey. */
+  html body :is(#view-favorites, #view-local) .artist-hero-backdrop:not(#_) { filter: none; }
+  html body :is(#view-favorites, #view-local) .artist-hero-backdrop::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: color; background: linear-gradient(150deg, var(--riff-a), var(--riff-b) 60%, #2563eb); -webkit-mask-image: linear-gradient(#000 55%, transparent); }
+  html body #view-local .artist-hero-backdrop::after { background: linear-gradient(150deg, #2dd4bf, #2563eb 60%, var(--riff-b)); }
+
+  /* Albums and folder cards */
+  html body #view-albums [class*="card"] [class*="cover"]:not(:has(img)), html body #view-albums [class*="folder"][class*="cover"] { background: linear-gradient(140deg, #2563eb, var(--riff-b) 55%, var(--riff-a)) !important; border-radius: 26px !important; color: #fff !important; }
+
+  /* Equalizer: accent sliders in cards. */
+  html body .eq-row:not(#_) { background: var(--riff-card) !important; border-radius: 18px !important; margin-bottom: 8px; }
+  html body .eq-row .eq-name { color: #fff; font-weight: 700; }
+  html body .eq-row .sl .sl-active.sl-active:not(#_):not(#_) { background: linear-gradient(90deg, var(--riff-b), var(--riff-a)) !important; }
+  html body .eq-row .sl input[type="range"]:not(#_):not(#_)::-webkit-slider-thumb { background: #fff !important; }
+  html body .eq-section-10band { padding: 10px; border-radius: 20px; background: var(--riff-card); }
+
+  /* Sleep timer: a moon glow and clearer choices. */
+  html body .sleep-timer-hero-card:not(#_) { border-radius: 26px !important; background: radial-gradient(circle at 50% 8%, color-mix(in srgb, var(--riff-b) 45%, transparent), transparent 62%), var(--riff-card) !important; }
+  html body .sleep-hero-time { font-family: Unbounded, "Google Sans", var(--font-family); font-weight: 700; }
+  html body .sleep-min-pill:not(#_) { border-radius: 18px !important; background: rgba(255,255,255,.08) !important; }
+  html body .sleep-min-pill:is(.active, .selected):not(#_) { background: var(--riff-grad) !important; }
+
+  /* Fields */
+  html body :is(.dialog-card, #search-view) .pill-text-input:not(#_) { border-radius: 16px !important; border: 1px solid rgba(255,255,255,.1) !important; }
+  html body .dialog-card #new-playlist-input { width: 100% !important; }
+
+  /* Song menu */
+  html body .mts-quick-tile:not(#_) { border-radius: 20px !important; background: var(--riff-card) !important; }
+  html body .mts-quick-tile.is-active:not(#_) { background: var(--riff-grad) !important; }
+  html body .mts-action-row .mts-action-label ~ *, html body .mts-action-row > :first-child { color: color-mix(in srgb, var(--riff-a) 45%, #fff); }
+
+  /* More menu: the same coloured icon squares as Settings. */
+  html body #mobile-more-menu .mobile-menu-item:not(#_) { background: var(--riff-card) !important; border-radius: 18px !important; min-height: 58px; margin-bottom: 8px; gap: 14px; }
+  html body #mobile-more-menu .mobile-menu-item > :first-child { box-sizing: content-box !important; width: 20px !important; height: 20px !important; padding: 8px !important; border-radius: 12px; color: #fff !important; background: linear-gradient(135deg, #8b5cf6, #6a3df0); }
+  html body #btn-menu-equalizer > :first-child:not(#_) { background: linear-gradient(135deg, #34d399, #059669) !important; }
+  html body #btn-menu-sleep-timer > :first-child:not(#_) { background: linear-gradient(135deg, #60a5fa, #3730a3) !important; }
+  html body #btn-menu-audio-editor > :first-child:not(#_) { background: linear-gradient(135deg, #ff5c8a, #e0457b) !important; }
+  html body #btn-menu-settings > :first-child:not(#_) { background: linear-gradient(135deg, #94a3b8, #475569) !important; }
+}
