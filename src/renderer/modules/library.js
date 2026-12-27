@@ -1116,8 +1116,8 @@ window.HomeCache = HomeCache;
     const totalDurStr = totalSec > 0 ? (hrs > 0 ? `, ${hrs} hr ${mins} min` : `, ${totalMin || 1} min`) : '';
     if (el.favoritesSubtitle) {
       el.favoritesSubtitle.textContent = query
-        ? `${userNick} • ${state.favorites.length} of ${state.favorites.length} songs${totalDurStr}`
-        : `${userNick} • ${state.favorites.length} songs${totalDurStr}`;
+        ? `${userNick} • ${state.favorites.length} of ${state.favorites.length} ${state.favorites.length === 1 ? 'song' : 'songs'}${totalDurStr}`
+        : `${userNick} • ${state.favorites.length} ${state.favorites.length === 1 ? 'song' : 'songs'}${totalDurStr}`;
     }
 
     if (targetRow) {
@@ -1155,8 +1155,8 @@ window.HomeCache = HomeCache;
     const totalDurStr = totalSec > 0 ? (hrs > 0 ? `, ${hrs} hr ${mins} min` : `, ${totalMin || 1} min`) : '';
     if (el.favoritesSubtitle) {
       el.favoritesSubtitle.textContent = query
-        ? `${userNick} • ${state.favorites.length} of ${state.favorites.length} songs${totalDurStr}`
-        : `${userNick} • ${state.favorites.length} songs${totalDurStr}`;
+        ? `${userNick} • ${state.favorites.length} of ${state.favorites.length} ${state.favorites.length === 1 ? 'song' : 'songs'}${totalDurStr}`
+        : `${userNick} • ${state.favorites.length} ${state.favorites.length === 1 ? 'song' : 'songs'}${totalDurStr}`;
     }
 
     const currentCanonicalId = state.currentTrack ? getTrackCanonicalId(state.currentTrack) : '';
@@ -1394,8 +1394,8 @@ window.HomeCache = HomeCache;
     const userNick = localStorage.getItem('riff_user_nickname') || 'User';
     if (el.favoritesSubtitle) {
       el.favoritesSubtitle.textContent = query
-        ? `${userNick} • ${filtered.length} of ${state.favorites.length} songs${totalDurStr}`
-        : `${userNick} • ${state.favorites.length} songs${totalDurStr}`;
+        ? `${userNick} • ${filtered.length} of ${state.favorites.length} ${state.favorites.length === 1 ? 'song' : 'songs'}${totalDurStr}`
+        : `${userNick} • ${state.favorites.length} ${state.favorites.length === 1 ? 'song' : 'songs'}${totalDurStr}`;
     }
     if (el.favoritesTracksList) renderTracks(el.favoritesTracksList, filtered, 'favorites');
     syncFavoritesHeroBackdrop(filtered);
@@ -2048,8 +2048,8 @@ window.HomeCache = HomeCache;
       const totalSec = allTracks.reduce((acc, t) => acc + (t.duration || 0), 0);
       const durStr = totalSec > 0 && typeof formatPlaylistDuration === 'function' ? ` • ${formatPlaylistDuration(totalSec)}` : '';
       el.localSubtitle.textContent = (query
-        ? `${filtered.length} of ${allTracks.length} tracks`
-        : `${allTracks.length} tracks`) + durStr;
+        ? `${filtered.length} of ${allTracks.length} ${allTracks.length === 1 ? 'track' : 'tracks'}`
+        : `${allTracks.length} ${allTracks.length === 1 ? 'track' : 'tracks'}`) + durStr;
     }
     if (el.localTracksList) {
       if (allTracks.length === 0) {
@@ -4148,7 +4148,7 @@ window.HomeCache = HomeCache;
         const mins = Math.floor((totalSec % 3600) / 60);
         const totalDurStr = totalSec > 0 ? (hrs > 0 ? `, ${hrs} hr ${mins} min` : `, ${totalMin || 1} min`) : '';
         const userNick = localStorage.getItem('riff_user_nickname') || 'User';
-        el.favoritesSubtitle.textContent = `${userNick} • ${state.favorites.length} songs${totalDurStr}`;
+        el.favoritesSubtitle.textContent = `${userNick} • ${state.favorites.length} ${state.favorites.length === 1 ? 'song' : 'songs'}${totalDurStr}`;
       }
       if (el.mainContent) el.mainContent.scrollTop = savedScroll;
     }
@@ -4469,7 +4469,7 @@ window.HomeCache = HomeCache;
     const totalSec = tracks.reduce((acc, t) => acc + (t.duration || 0), 0);
     const durStr = totalSec > 0 ? ` • ${formatPlaylistDuration(totalSec)}` : '';
     if (el.playlistDetailCount) {
-      el.playlistDetailCount.textContent = (query ? `${filtered.length} of ${tracks.length} tracks` : `${tracks.length} tracks`) + durStr;
+      el.playlistDetailCount.textContent = (query ? `${filtered.length} of ${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}` : `${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`) + durStr;
     }
     if (el.playlistTracksList) renderTracks(el.playlistTracksList, filtered, 'playlist');
   }
@@ -5209,7 +5209,7 @@ window.HomeCache = HomeCache;
     }
     const totalSec = (pl.tracks || []).reduce((acc, t) => acc + (t.duration || 0), 0);
     const durStr = totalSec > 0 ? ` • ${formatPlaylistDuration(totalSec)}` : '';
-    if (el.playlistDetailCount) el.playlistDetailCount.textContent = (query ? `${filtered.length} of ${pl.tracks.length} tracks` : `${pl.tracks.length} tracks`) + durStr;
+    if (el.playlistDetailCount) el.playlistDetailCount.textContent = (query ? `${filtered.length} of ${pl.tracks.length} ${pl.tracks.length === 1 ? 'track' : 'tracks'}` : `${pl.tracks.length} ${pl.tracks.length === 1 ? 'track' : 'tracks'}`) + durStr;
     const detailCover = document.getElementById('playlist-detail-cover');
     if (detailCover) {
       renderPlaylistCover(detailCover, pl, 204);
@@ -5374,7 +5374,7 @@ window.HomeCache = HomeCache;
     const totalSec = (pl.tracks || []).reduce((acc, t) => acc + (t.duration || 0), 0);
     const durStr = totalSec > 0 ? ` • ${formatPlaylistDuration(totalSec)}` : '';
     if (el.playlistDetailCount) {
-      el.playlistDetailCount.textContent = (query ? `${filteredCount} of ${pl.tracks.length} tracks` : `${pl.tracks.length} tracks`) + durStr;
+      el.playlistDetailCount.textContent = (query ? `${filteredCount} of ${pl.tracks.length} ${pl.tracks.length === 1 ? 'track' : 'tracks'}` : `${pl.tracks.length} ${pl.tracks.length === 1 ? 'track' : 'tracks'}`) + durStr;
     }
 
     const detailCover = document.getElementById('playlist-detail-cover');
@@ -5434,7 +5434,7 @@ window.HomeCache = HomeCache;
     const totalSec = (pl.tracks || []).reduce((acc, t) => acc + (t.duration || 0), 0);
     const durStr = totalSec > 0 ? ` • ${formatPlaylistDuration(totalSec)}` : '';
     if (el.playlistDetailCount) {
-      el.playlistDetailCount.textContent = (query ? `${filteredCount} of ${pl.tracks.length} tracks` : `${pl.tracks.length} tracks`) + durStr;
+      el.playlistDetailCount.textContent = (query ? `${filteredCount} of ${pl.tracks.length} ${pl.tracks.length === 1 ? 'track' : 'tracks'}` : `${pl.tracks.length} ${pl.tracks.length === 1 ? 'track' : 'tracks'}`) + durStr;
     }
 
     const detailCover = document.getElementById('playlist-detail-cover');
@@ -5656,7 +5656,7 @@ window.HomeCache = HomeCache;
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
           </div>
           <div class="add-playlist-track-preview-info">
-            <span class="add-playlist-track-preview-title">${track.length} tracks selected</span>
+            <span class="add-playlist-track-preview-title">${track.length} ${track.length === 1 ? 'track' : 'tracks'} selected</span>
             <span class="add-playlist-track-preview-artist">Bulk add to playlist</span>
           </div>
         `;
@@ -6800,7 +6800,7 @@ window.HomeCache = HomeCache;
         el.btnConfirmDownload.disabled = false;
         downloadBatch = null;
         if (el.downloadModal) closeModal(el.downloadModal);
-        showToast(failed > 0 ? `Downloaded ${done}/${tracks.length} (${failed} failed)` : `Downloaded ${tracks.length} tracks${lastDir ? ' to ' + lastDir : ''}`, failed > 0 ? 'error' : 'success');
+        showToast(failed > 0 ? `Downloaded ${done}/${tracks.length} (${failed} failed)` : `Downloaded ${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}${lastDir ? ' to ' + lastDir : ''}`, failed > 0 ? 'error' : 'success');
         return;
       }
       if (!trackToDownload) return;

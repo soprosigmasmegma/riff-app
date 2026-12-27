@@ -2326,7 +2326,7 @@ window.ensureAboutSupportStyles = ensureAboutSupportStyles;
           </div>
           <div class="search-albums-row search-playlists-row">
             ${playlists.map((pl, idx) => {
-              const sub = pl.author ? `By ${escapeHtml(pl.author)}` : (pl.trackCount ? `${pl.trackCount} songs` : 'Playlist');
+              const sub = pl.author ? `By ${escapeHtml(pl.author)}` : (pl.trackCount ? `${pl.trackCount} ${pl.trackCount === 1 ? 'song' : 'songs'}` : 'Playlist');
               const isSaved = Array.isArray(state.playlists) && state.playlists.some(p => (pl.url && p.syncUrl === pl.url) || (p.name && p.name.toLowerCase() === (pl.title || '').toLowerCase() && p.tracks && p.tracks.length > 0));
               const addTitle = isSaved ? (typeof t === 'function' ? t('Added to library') : 'Added to library') : (typeof t === 'function' ? t('Add to library') : 'Add to library');
               return `
@@ -12212,7 +12212,7 @@ function bindCoverHoldZoom(wrapEl) {
       </div>
       <div class="sp-tile-text">
         <div class="sp-tile-title sp-fade">${escapeHtml(t('Liked songs'))}</div>
-        ${favCount > 0 ? `<div class="sp-tile-sub sp-fade">${favCount} songs</div>` : ''}
+        ${favCount > 0 ? `<div class="sp-tile-sub sp-fade">${favCount} ${favCount === 1 ? 'song' : 'songs'}</div>` : ''}
       </div>
     `;
     likedTile.addEventListener('click', () => {
@@ -12266,7 +12266,7 @@ function bindCoverHoldZoom(wrapEl) {
         const sub = document.createElement('div');
         sub.className = 'sp-tile-sub sp-fade';
         const trackCount = (pl.tracks || []).length;
-        sub.textContent = `${trackCount} tracks`;
+        sub.textContent = `${trackCount} ${trackCount === 1 ? 'track' : 'tracks'}`;
         text.appendChild(title);
         text.appendChild(sub);
         tile.appendChild(coverDiv);
@@ -16119,7 +16119,7 @@ function bindCoverHoldZoom(wrapEl) {
       if (secId === 'sp-quick-sec') {
         if (titleEl) titleEl.textContent = t('Jump back in') || 'Recently played';
         const recent = (state.history || []).filter(Boolean).slice(0, 50);
-        if (subEl) subEl.textContent = `${recent.length} tracks`;
+        if (subEl) subEl.textContent = `${recent.length} ${recent.length === 1 ? 'track' : 'tracks'}`;
         if (gridEl) gridEl.classList.add('hidden');
         if (tracksEl) {
           tracksEl.classList.remove('hidden');
@@ -16129,7 +16129,7 @@ function bindCoverHoldZoom(wrapEl) {
         if (titleEl) titleEl.textContent = t('Trending now') || 'Trending now';
         const region = detectUserMusicRegion();
         const cached = (window.HomeCache && window.HomeCache.get('home_trending')) || safeJson('riff_trending_cache', null)?.tracks || [];
-        if (subEl) subEl.textContent = `${cached.length} tracks`;
+        if (subEl) subEl.textContent = `${cached.length} ${cached.length === 1 ? 'track' : 'tracks'}`;
         if (gridEl) gridEl.classList.add('hidden');
         if (tracksEl) {
           tracksEl.classList.remove('hidden');
@@ -16137,7 +16137,7 @@ function bindCoverHoldZoom(wrapEl) {
         }
       } else if (secId === 'sp-chart-sec') {
         if (titleEl) titleEl.textContent = t('Top chart') || 'Top chart';
-        if (subEl) subEl.textContent = `${currentTopChartTracks.length} tracks`;
+        if (subEl) subEl.textContent = `${currentTopChartTracks.length} ${currentTopChartTracks.length === 1 ? 'track' : 'tracks'}`;
         if (gridEl) gridEl.classList.add('hidden');
         if (tracksEl) {
           tracksEl.classList.remove('hidden');

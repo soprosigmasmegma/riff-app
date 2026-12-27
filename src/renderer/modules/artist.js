@@ -497,7 +497,7 @@
       if (state.currentView === 'queue') renderQueueView();
 
       if (skippedCount > 0) {
-        showToast(`${skippedCount} tracks not found`, 'warning');
+        showToast(`${skippedCount} ${skippedCount === 1 ? 'track' : 'tracks'} not found`, 'warning');
       }
     } finally {
       if (hasBusy) endBusy('import');

@@ -52,3 +52,8 @@ html.riff-winter { --riff-a: #e5484d; --riff-b: #a8173a; }
   html body #btn-menu-audio-editor > :first-child:not(#_) { background: linear-gradient(135deg, #ff5c8a, #e0457b) !important; }
   html body #btn-menu-settings > :first-child:not(#_) { background: linear-gradient(135deg, #94a3b8, #475569) !important; }
 }
+
+/* Bigger touch area for the small clear button in Search. */
+@media (max-width: 768px) {
+  html body .search-clear-btn:not(#_)::after { content: ''; position: absolute; inset: -10px; }
+}

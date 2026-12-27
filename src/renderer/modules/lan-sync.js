@@ -495,7 +495,7 @@
     setStatus('connected');
     if (totalTracks > 0 || totalPlaylists > 0) {
       return tr(
-        `Merged: +${totalTracks} tracks, +${totalPlaylists} playlists`,
+        `Merged: +${totalTracks} ${totalTracks === 1 ? 'track' : 'tracks'}, +${totalPlaylists} ${totalPlaylists === 1 ? 'playlist' : 'playlists'}`,
         `Объединено: +${totalTracks} треков, +${totalPlaylists} плейлистов`
       );
     }

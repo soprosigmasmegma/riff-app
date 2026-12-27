@@ -290,7 +290,7 @@
     };
 
     if (toast && !isSilent) {
-      setImportToastText(toast, `Imported ${validTracks.length} tracks${failedCount > 0 ? ' (' + failedCount + ' not found)' : ''}`, () => {
+      setImportToastText(toast, `Imported ${validTracks.length} ${validTracks.length === 1 ? 'track' : 'tracks'}${failedCount > 0 ? ' (' + failedCount + ' not found)' : ''}`, () => {
         toast.className = 'riff-toast success wide';
         const row = toast.querySelector('.toast-row');
         if (row) row.className = 'toast-row success';
@@ -1327,7 +1327,7 @@
         if (appleChkPlaylists) { appleChkPlaylists.checked = true; appleChkPlaylists.disabled = false; }
         if (appleFileSummary) {
           appleFileSummary.classList.remove('hidden');
-          appleFileSummary.textContent = `Found ${parsedAppleExport.likes.length} liked songs and ${parsedAppleExport.playlists.length} playlists`;
+          appleFileSummary.textContent = `Found ${parsedAppleExport.likes.length} liked songs and ${parsedAppleExport.playlists.length} ${parsedAppleExport.playlists.length === 1 ? 'playlist' : 'playlists'}`;
         }
       } else {
         if (appleChkContainer) appleChkContainer.classList.add('hidden');
@@ -1335,7 +1335,7 @@
           appleFileSummary.classList.remove('hidden');
           if (hasPlaylists) {
             const totalTracks = parsedAppleExport.playlists.reduce((acc, p) => acc + (p.tracks ? p.tracks.length : 0), 0);
-            appleFileSummary.textContent = `Found ${parsedAppleExport.playlists.length} playlists (${totalTracks} tracks)`;
+            appleFileSummary.textContent = `Found ${parsedAppleExport.playlists.length} ${parsedAppleExport.playlists.length === 1 ? 'playlist' : 'playlists'} (${totalTracks} ${totalTracks === 1 ? 'track' : 'tracks'})`;
           } else if (hasLikes) {
             appleFileSummary.textContent = `Found ${parsedAppleExport.likes.length} liked tracks`;
           } else {
@@ -2626,8 +2626,8 @@
       }
 
       const finishMsg = res.warning
-        ? `Imported ${totalTracks} tracks. ${res.warning}`
-        : `Imported ${totalTracks} tracks`;
+        ? `Imported ${totalTracks} ${totalTracks === 1 ? 'track' : 'tracks'}. ${res.warning}`
+        : `Imported ${totalTracks} ${totalTracks === 1 ? 'track' : 'tracks'}`;
       if (activeImportToast) {
         const toast = activeImportToast;
         const iconSpan = toast.querySelector('.toast-icon');
@@ -3148,7 +3148,7 @@
       }
       if (totalCreated > 0) {
         if (typeof showToast === 'function') {
-          showToast(`Imported ${totalCreated} playlist${totalCreated === 1 ? '' : 's'} (${totalTracks} tracks)`, 'success');
+          showToast(`Imported ${totalCreated} playlist${totalCreated === 1 ? '' : 's'} (${totalTracks} ${totalTracks === 1 ? 'track' : 'tracks'})`, 'success');
         }
         document.getElementById('create-playlist-modal')?.classList.add('hidden');
         if (createdPlaylistsWithLocal.length > 0) {
@@ -4478,7 +4478,7 @@
         const stats = applyMurielBackupImport(parsed);
         const parts = [];
         if (stats.addedFavorites > 0) parts.push(`${stats.addedFavorites} liked`);
-        if (stats.addedPlaylists > 0) parts.push(`${stats.addedPlaylists} playlists`);
+        if (stats.addedPlaylists > 0) parts.push(`${stats.addedPlaylists} ${stats.addedPlaylists === 1 ? 'playlist' : 'playlists'}`);
         if (stats.addedHistory > 0) parts.push(`${stats.addedHistory} history`);
         if (stats.importedSettings > 0) parts.push(`${stats.importedSettings} settings`);
         const summary = parts.length > 0

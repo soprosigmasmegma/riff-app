@@ -2,6 +2,12 @@
 
 Newest first. Every version needs a section here or the build fails. The app shows these lines in its update pop-up.
 
+## 0.5.1
+- The Back button now closes "More like this", spatial audio, genre pages and the update pop-up
+- "1 song" instead of "1 songs"
+- The update pop-up closes when you tap outside it
+- The clear button in Search is easier to hit
+
 ## 0.5.0
 - Heart button on the notification and lock screen
 - Music pauses when headphones or Bluetooth disconnect
