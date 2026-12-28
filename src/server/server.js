@@ -10861,6 +10861,27 @@ function sanitizeForLyrics(title, artist) {
   return { cleanTitle, cleanArtist };
 }
 
+function searchLrcLibNames(query) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(`https://lrclib.net/api/search?q=${encodeURIComponent(query)}`, { headers: { 'User-Agent': 'devsize/2.0' }, timeout: 5000 }, (res) => {
+      const chunks = [];
+      res.on('data', c => chunks.push(c));
+      res.on('end', () => {
+        try {
+          const list = JSON.parse(decodeUtf8Chunks(chunks));
+          if (Array.isArray(list)) resolve(list); else reject(new Error('no list'));
+        } catch (e) { reject(e); }
+      });
+    });
+    req.on('timeout', () => req.destroy(new Error('timeout')));
+    req.on('error', reject);
+  });
+}
+
+function lyricsSongName(title, artist) {
+  return require('./song-name').readSongName(title, artist, searchLrcLibNames);
+}
+
 function logNetworkFailure(targetUrl) {
   try {
     const u = new URL(targetUrl);
@@ -11770,6 +11791,8 @@ async function handleLyrics(req, res, title, artist, allowOnline = true, source 
       return sendInstrumental();
     }
 
+    const online = allowOnline ? await lyricsSongName(title, artist) : { title, artist };
+
     let fetchedLyricsPath = getFetchedLyricsPath(title, artist, normSource);
 
     if (bust && fs.existsSync(fetchedLyricsPath)) {
@@ -11808,29 +11831,29 @@ async function handleLyrics(req, res, title, artist, allowOnline = true, source 
       let successfulBackend = null;
 
       if (normSource === 'musixmatch') {
-        const mm = await fetchMusixmatchLyrics(title, artist);
+        const mm = await fetchMusixmatchLyrics(online.title, online.artist);
         rawLyrics = mm ? (mm.syncedLyrics || mm.plainLyrics || '') : '';
         successfulBackend = 'musixmatch';
       } else if (normSource === 'kugou') {
-        const kg = await fetchKugouLyrics(title, artist, duration);
+        const kg = await fetchKugouLyrics(online.title, online.artist, duration);
         rawLyrics = kg ? (kg.syncedLyrics || kg.plainLyrics || '') : '';
         successfulBackend = 'kugou';
       } else if (normSource === 'netease') {
-        const ne = await fetchNeteaseLyrics(title, artist, duration);
+        const ne = await fetchNeteaseLyrics(online.title, online.artist, duration);
         rawLyrics = ne ? (ne.syncedLyrics || ne.plainLyrics || '') : '';
         successfulBackend = 'netease';
       } else if (normSource === 'genius') {
-        rawLyrics = await fetchGeniusLyrics(title, artist);
+        rawLyrics = await fetchGeniusLyrics(online.title, online.artist);
         successfulBackend = 'genius';
       } else if (normSource === 'lrclib') {
-        const lrcLib = await fetchLrcLib(title, artist);
+        const lrcLib = await fetchLrcLib(online.title, online.artist);
         if (lrcLib && lrcLib.instrumental) return sendInstrumental();
         rawLyrics = typeof lrcLib === 'string' ? lrcLib : (lrcLib?.syncedLyrics || lrcLib?.plainLyrics || '');
         successfulBackend = 'lrclib';
       } else {
         let plainFallback = '';
 
-        const lrcLib = await fetchLrcLib(title, artist);
+        const lrcLib = await fetchLrcLib(online.title, online.artist);
         if (lrcLib && lrcLib.instrumental) {
           return sendInstrumental();
         }
@@ -11843,7 +11866,7 @@ async function handleLyrics(req, res, title, artist, allowOnline = true, source 
         }
 
         if (!rawLyrics) {
-          const gn = await fetchGeniusLyrics(title, artist);
+          const gn = await fetchGeniusLyrics(online.title, online.artist);
           if (gn) {
             rawLyrics = gn;
             successfulBackend = 'genius';
@@ -11851,7 +11874,7 @@ async function handleLyrics(req, res, title, artist, allowOnline = true, source 
         }
 
         if (!rawLyrics) {
-          const mm = await fetchMusixmatchLyrics(title, artist);
+          const mm = await fetchMusixmatchLyrics(online.title, online.artist);
           if (mm?.syncedLyrics && /\[\d{2}:\d{2}/.test(mm.syncedLyrics)) {
             rawLyrics = mm.syncedLyrics;
             successfulBackend = 'musixmatch';
@@ -11861,7 +11884,7 @@ async function handleLyrics(req, res, title, artist, allowOnline = true, source 
         }
 
         if (!rawLyrics) {
-          const kg = await fetchKugouLyrics(title, artist, duration);
+          const kg = await fetchKugouLyrics(online.title, online.artist, duration);
           if (kg?.syncedLyrics && /\[\d{2}:\d{2}/.test(kg.syncedLyrics)) {
             rawLyrics = kg.syncedLyrics;
             successfulBackend = 'kugou';
@@ -11871,7 +11894,7 @@ async function handleLyrics(req, res, title, artist, allowOnline = true, source 
         }
 
         if (!rawLyrics) {
-          const ne = await fetchNeteaseLyrics(title, artist, duration);
+          const ne = await fetchNeteaseLyrics(online.title, online.artist, duration);
           if (ne?.syncedLyrics && /\[\d{2}:\d{2}/.test(ne.syncedLyrics)) {
             rawLyrics = ne.syncedLyrics;
             successfulBackend = 'netease';
@@ -12024,8 +12047,10 @@ async function handleLyricsCandidates(req, res, query) {
 
   const title = query.title || '';
   const artist = query.artist || '';
-  const cleanTitle = query.cleanTitle || title;
-  const cleanArtist = query.cleanArtist || artist;
+  const name = await lyricsSongName(title, artist);
+  const renamed = name.title !== title || name.artist !== artist;
+  const cleanTitle = renamed ? name.title : (query.cleanTitle || title);
+  const cleanArtist = renamed ? name.artist : (query.cleanArtist || artist);
   const duration = parseFloat(query.duration) || 0;
 
   const candidates = [];
@@ -17237,14 +17262,15 @@ async function requestHandler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Content-Type', 'application/json');
     try {
-      const { cleanTitle, cleanArtist } = sanitizeForLyrics(title, artist);
+      const name = await lyricsSongName(title, artist);
+      const { cleanTitle, cleanArtist } = sanitizeForLyrics(name.title, name.artist);
       // exact: timed for this version of the song, so it replaces what is on screen.
-      const timed = await require('./word-lyrics').fetchTimedLyrics(cleanTitle || title, cleanArtist || artist, duration);
+      const timed = await require('./word-lyrics').fetchTimedLyrics(cleanTitle || name.title, cleanArtist || name.artist, duration);
       if (timed) {
         res.writeHead(200);
         return res.end(JSON.stringify({ success: true, exact: true, ...timed }));
       }
-      const lines = await fetchNetEaseWords(title, artist, duration);
+      const lines = await fetchNetEaseWords(name.title, name.artist, duration);
       if (lines && lines.length > 0) {
         res.writeHead(200);
         return res.end(JSON.stringify({ success: true, lines: lines }));

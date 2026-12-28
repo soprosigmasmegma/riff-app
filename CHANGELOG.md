@@ -2,6 +2,9 @@
 
 Newest first. Every version needs a section here or the build fails. The app shows these lines in its update pop-up.
 
+## 0.6.4
+- Lyrics are found for more re-uploads whose title holds both names, like "Song - Artist" or "Crystalcastle - leni"
+
 ## 0.6.3
 - Animations when changing tabs: the page slides in, items follow one by one, the tab icon bounces
 
