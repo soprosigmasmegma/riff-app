@@ -56,7 +56,7 @@ window.riffSpinUp = (el, playing, song) => {
     if (!card) {
       card = document.createElement('div');
       card.id = 'riff-now';
-      card.innerHTML = '<div class="rn-disc"><i></i></div><div class="rn-text"><small></small><b></b><span></span></div><button type="button" aria-label="Play or pause"></button>';
+      card.innerHTML = '<div class="rn-wash"></div><div class="rn-disc"><i></i></div><div class="rn-text"><small></small><b></b><span></span></div><button type="button" aria-label="Play or pause"></button>';
       card.addEventListener('click', e => {
         const t = last();
         if (!t) return;
@@ -81,10 +81,11 @@ window.riffSpinUp = (el, playing, song) => {
     const key = [t.title, t.artist, art, playing].join('|');
     if (key === shown) return;
     shown = key;
-    card.querySelector('small').textContent = playing ? 'Now playing' : 'Continue listening';
+    card.querySelector('small').textContent = playing ? 'Now spinning' : 'Pick up where you left off';
     card.querySelector('b').textContent = t.title || '';
     card.querySelector('span').textContent = t.artist || '';
     const image = art ? `url("${esc(art)}")` : 'none';
+    card.querySelector('.rn-wash').style.backgroundImage = image;
     card.querySelector('.rn-disc i').style.backgroundImage = image;
   };
   const start = () => {
@@ -103,9 +104,9 @@ window.riffSpinUp = (el, playing, song) => {
 (() => {
   if (!matchMedia('(max-width: 768px)').matches) return;
   const MOODS = [
-    ['Chill', 'chill vibes songs', '#2a5c57'], ['Energy', 'high energy hits', '#7d3441'],
-    ['Night drive', 'night drive synthwave', '#43396b'], ['Focus', 'focus instrumental beats', '#2c4c75'],
-    ['Sad hours', 'sad songs', '#3b4350'], ['Party', 'party anthems', '#80552a']
+    ['Chill', 'chill vibes songs', '#2dd4bf', '#0f766e'], ['Energy', 'high energy hits', '#fb7185', '#be123c'],
+    ['Night drive', 'night drive synthwave', '#8b5cf6', '#3730a3'], ['Focus', 'focus instrumental beats', '#38bdf8', '#1d4ed8'],
+    ['Sad hours', 'sad songs', '#64748b', '#1e293b'], ['Party', 'party anthems', '#f59e0b', '#c2410c']
   ];
   const port = () => (window.state && state.serverPort) || (typeof state !== 'undefined' && state.serverPort) || 38472;
   const getJson = path => fetch('http://127.0.0.1:' + port() + path).then(r => r.json()).catch(() => null);
@@ -141,18 +142,18 @@ window.riffSpinUp = (el, playing, song) => {
     if (!home) return;
     const mood = document.createElement('section');
     mood.className = 'sp-section'; mood.id = 'rm-mood';
-    mood.innerHTML = '<h2><span>Moods</span></h2><div class="rm-grid"></div>';
-    for (const [name, query, a] of MOODS) {
+    mood.innerHTML = '<h2><span>Pick a mood</span></h2><div class="rm-grid"></div>';
+    for (const [name, query, a, b] of MOODS) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = name;
-      button.style.background = a;
+      button.style.background = `linear-gradient(135deg, ${a}, ${b})`;
       button.addEventListener('click', () => playMood(button, query));
       mood.lastChild.appendChild(button);
     }
     const spot = document.createElement('section');
     spot.className = 'sp-section'; spot.id = 'rm-spot'; spot.hidden = true;
-    spot.innerHTML = '<button type="button"><span><small>From your top artists</small><b></b></span></button>';
+    spot.innerHTML = '<button type="button"><span><small>Your artist spotlight</small><b></b></span></button>';
 
     // The app reorders its own shelves, so ours are put back in place when that happens.
     const place = () => {

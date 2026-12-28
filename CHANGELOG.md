@@ -2,6 +2,10 @@
 
 Newest first. Every version needs a section here or the build fails. The app shows these lines in its update pop-up.
 
+## 0.6.2
+- Back to the look from 0.5.3
+- Records still spin only while music plays, and spin up slowly at the start
+
 ## 0.6.1
 - The spinning record on Home, the vinyl artist photo and the record sleeves are back
 - Records only spin while music is actually playing, and spin up slowly when a song starts
