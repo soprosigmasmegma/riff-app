@@ -26,9 +26,6 @@ html.riff-winter body #riff-now button:not(#_):not(#_),
 html.riff-winter body #view-artist #artist-hero #btn-play-artist.artist-play-pill:not(#_),
 html.riff-winter body #view-playlist-detail #playlist-detail-header #btn-play-playlist.sp-hero-play-btn.artist-play-pill:not(#_),
 html.riff-winter body #riff-similar .rs-all:not(#_),
-html.riff-winter body #view-settings .effect-switch-btn:is(.active, .on, [aria-checked="true"]):not(#_) { background: linear-gradient(135deg, #e5484d, #a8173a) !important; }
-html.riff-winter body #sp-home:not(#_):not(#_) .sp-section h2::before { background: linear-gradient(#d9f1ff, #5aa9e6); }
 html.riff-winter body #sp-chart:not(#_):not(#_) .sp-card::before { color: #9fd8ff; }
-html.riff-winter body #view-settings:not(#_) #settings-nav-account:not(#_) { background: linear-gradient(120deg, rgba(229,72,77,.34), rgba(31,138,95,.34)) !important; }
 html.riff-winter body #riff-now:not([hidden]) { box-shadow: inset 0 0 0 1px rgba(217,241,255,.28); }
 html.riff-winter body #sp-home:not(#_):not(#_) > #riff-lights { animation: none !important; opacity: 1 !important; }

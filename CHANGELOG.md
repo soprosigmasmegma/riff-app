@@ -2,6 +2,11 @@
 
 Newest first. Every version needs a section here or the build fails. The app shows these lines in its update pop-up.
 
+## 0.6.0
+- Plainer, more standard music player look: one accent colour, flat surfaces, no glows
+- Simpler "Continue listening" bar and Moods tiles on Home
+- Plain icons in Settings and the menu, normal round artist photos
+
 ## 0.5.3
 - Less of a pause when a menu opens
 - Buttons, cards and rows now shrink briefly when you press them
