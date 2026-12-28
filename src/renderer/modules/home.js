@@ -1,3 +1,21 @@
+// A record picks up speed when a song starts, like a turntable. Call it on every update;
+// it only acts when playback starts or the song changes. The CSS class does the play/pause.
+window.riffSpinUp = (el, playing, song) => {
+  if (!el) return;
+  const key = playing ? song : '';
+  if (el.riffSong === key) return;
+  el.riffSong = key;
+  cancelAnimationFrame(el.riffRamp);
+  if (!playing) return;
+  const began = performance.now();
+  const step = now => {
+    const x = Math.min(1, Math.max(0, (now - began) / 2500));
+    el.getAnimations().forEach(a => { a.playbackRate = 0.02 + 0.98 * x * x; });
+    if (x < 1) el.riffRamp = requestAnimationFrame(step);
+  };
+  step(began);
+};
+
 // Home header: greet by time of day instead of the word "Home" (English UI only,
 // so translated installs keep their own heading).
 (() => {
@@ -38,7 +56,7 @@
     if (!card) {
       card = document.createElement('div');
       card.id = 'riff-now';
-      card.innerHTML = '<div class="rn-art"></div><div class="rn-text"><small></small><b></b><span></span></div><button type="button" aria-label="Play or pause"></button>';
+      card.innerHTML = '<div class="rn-disc"><i></i></div><div class="rn-text"><small></small><b></b><span></span></div><button type="button" aria-label="Play or pause"></button>';
       card.addEventListener('click', e => {
         const t = last();
         if (!t) return;
@@ -55,8 +73,10 @@
     const t = last();
     card.hidden = !t;
     if (!t) return;
-    const playing = !!(window.state && state.isPlaying && state.currentTrack);
+    const audio = (window.audioEngine && window.audioEngine._attachedElement) || document.querySelector('audio');
+    const playing = !!(window.state && state.currentTrack && audio && !audio.paused);
     card.classList.toggle('playing', playing);
+    window.riffSpinUp(card.querySelector('.rn-disc'), playing, t.title + '|' + t.artist);
     const art = t.cover || t.thumbnail || t.artwork || '';
     const key = [t.title, t.artist, art, playing].join('|');
     if (key === shown) return;
@@ -65,11 +85,14 @@
     card.querySelector('b').textContent = t.title || '';
     card.querySelector('span').textContent = t.artist || '';
     const image = art ? `url("${esc(art)}")` : 'none';
-    card.querySelector('.rn-art').style.backgroundImage = image;
+    card.querySelector('.rn-disc i').style.backgroundImage = image;
   };
   const start = () => {
     update();
     setInterval(update, 1000);
+    // react at once to play and pause, not up to a second later
+    document.addEventListener('play', update, true);
+    document.addEventListener('pause', update, true);
     document.addEventListener('visibilitychange', update);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

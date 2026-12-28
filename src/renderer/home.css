@@ -81,6 +81,12 @@ html body #sp-made:not(#_):not(#_) > .sp-card, html body #sp-made:not(#_):not(#_
 html body #sp-made:not(#_):not(#_) > * :is(.sp-card-cover, .hd-card-cover, .sp-mix-cover) { width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 4 / 3; border-radius: 8px !important; overflow: hidden !important; }
 html body #sp-made:not(#_):not(#_) > * :is(.sp-card-cover, .hd-card-cover, .sp-mix-cover) img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
 
+/* Community playlists: records sliding out of their sleeves. */
+html body #sp-community:not(#_):not(#_) .hd-card-cover { position: relative !important; overflow: visible !important; margin-right: 26px !important; width: calc(100% - 26px) !important; }
+html body #sp-community:not(#_):not(#_) .hd-card-cover::before { content: ''; position: absolute; top: 7%; bottom: 7%; right: -24px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--riff-a) 0 17%, transparent 17.5%), repeating-radial-gradient(circle, #1b1a22 0 2px, #0b0b0f 2px 4px); }
+html body #sp-community:not(#_):not(#_) .hd-card-cover > * { position: relative; z-index: 1; }
+html body #sp-community:not(#_):not(#_) .hd-card-cover img { border-radius: 10px !important; }
+
 /* Pick a mood + artist spotlight (modules/home.js). */
 #rm-mood .rm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 html body #rm-mood .rm-grid button { position: relative; overflow: hidden; height: 56px; min-height: 56px; padding: 0 14px; display: flex; align-items: center; border: 0; border-radius: 8px; color: #fff; font-size: 14px; font-weight: 700; text-align: left; }
@@ -130,8 +136,11 @@ html body #sp-home:not(#_):not(#_) .home-compact-toggle-btn {
 
 /* Riff's own look on the phone: a spinning record up top, gradient accent, cover-wall picks. */
 @media (max-width: 768px) {
-  html body #riff-now:not([hidden]) { display: flex; align-items: center; gap: 12px; height: 76px; margin: 4px 0 20px; padding: 0 10px; border-radius: 10px; background: var(--riff-card); color: #fff; }
-  #riff-now .rn-art { flex: 0 0 56px; height: 56px; border-radius: 6px; background: #333 center / cover no-repeat; }
+  html body #riff-now:not([hidden]) { display: flex; align-items: center; gap: 12px; height: 128px; margin: 4px 0 20px; padding: 0 10px; border-radius: 10px; background: var(--riff-card); color: #fff; }
+  #riff-now .rn-disc { flex: 0 0 108px; height: 108px; border-radius: 50%; display: grid; place-items: center; background: repeating-radial-gradient(circle, #111 0 2px, #222 2px 3px); box-shadow: 0 6px 18px rgba(0,0,0,.6); animation: rn-spin 6s linear infinite; animation-play-state: paused; }
+  #riff-now .rn-disc i { width: 66px; height: 66px; border-radius: 50%; background: #444 center / cover no-repeat; }
+  #riff-now.playing .rn-disc { animation-play-state: running; }
+  @keyframes rn-spin { to { transform: rotate(1turn); } }
   #riff-now .rn-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   #riff-now .rn-text > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #riff-now small { font-size: 11px; opacity: .6; }

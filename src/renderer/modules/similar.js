@@ -197,6 +197,7 @@
       var audio = window.audioEngine && window.audioEngine._attachedElement || document.querySelector('audio');
       var on = !!(t && audio && !audio.paused && n && String(t.artist || '').toLowerCase().indexOf(n) !== -1);
       if (wrap) wrap.classList.toggle('riff-spin', on);
+      window.riffSpinUp(document.getElementById('artist-hero-img'), on, t && t.title);
     }
 
     function fill() {

@@ -2,10 +2,14 @@
 
 Newest first. Every version needs a section here or the build fails. The app shows these lines in its update pop-up.
 
+## 0.6.1
+- The spinning record on Home, the vinyl artist photo and the record sleeves are back
+- Records only spin while music is actually playing, and spin up slowly when a song starts
+
 ## 0.6.0
 - Plainer, more standard music player look: one accent colour, flat surfaces, no glows
 - Simpler "Continue listening" bar and Moods tiles on Home
-- Plain icons in Settings and the menu, normal round artist photos
+- Plain icons in Settings and the menu
 
 ## 0.5.3
 - Less of a pause when a menu opens

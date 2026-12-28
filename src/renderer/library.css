@@ -30,9 +30,12 @@
   html body #view-playlist-detail .track-row .btn-remove-local { display: none !important; }
 
   /* Artist page: round picture, big name, round play button */
-  html body #view-artist #artist-hero #artist-avatar-wrap { display: block !important; position: relative !important; flex: 0 0 200px !important; align-self: center !important; width: 200px !important; height: 200px !important; min-width: 200px !important; margin: 0 auto 18px !important; border-radius: 50% !important; overflow: hidden !important; background: #26262a !important; box-shadow: 0 14px 40px rgba(0,0,0,.6) !important; }
-  html body #view-artist #artist-hero #artist-avatar-wrap img#artist-hero-img { display: block !important; position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; min-width: 0 !important; max-width: none !important; max-height: none !important; margin: 0 !important; border-radius: 50% !important; object-fit: cover !important; }
-  html body #view-artist #artist-avatar-fallback { position: absolute !important; left: 0; top: 0; width: 100% !important; height: 100% !important; border-radius: 50% !important; }
+  html body #view-artist #artist-hero #artist-avatar-wrap { display: block !important; position: relative !important; flex: 0 0 200px !important; align-self: center !important; width: 200px !important; height: 200px !important; min-width: 200px !important; margin: 0 auto 18px !important; border-radius: 50% !important; overflow: hidden !important; background: repeating-radial-gradient(circle, #17161d 0 2px, #0c0c10 2px 5px) !important; box-shadow: 0 14px 40px rgba(0,0,0,.6) !important; }
+  html body #view-artist #artist-avatar-wrap::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: conic-gradient(from 20deg, transparent, rgba(255,255,255,.13), transparent 22%, transparent 50%, rgba(255,255,255,.09), transparent 72%); }
+  html body #view-artist #artist-hero #artist-avatar-wrap img#artist-hero-img { display: block !important; position: absolute !important; left: 17% !important; top: 17% !important; width: 66% !important; height: 66% !important; min-width: 0 !important; max-width: none !important; max-height: none !important; margin: 0 !important; border-radius: 50% !important; object-fit: cover !important; }
+  html body #view-artist #artist-avatar-fallback { position: absolute !important; left: 17%; top: 17%; width: 66% !important; height: 66% !important; border-radius: 50% !important; }
+  html body #view-artist #artist-avatar-wrap.riff-spin img#artist-hero-img { animation: riff-spin 9s linear infinite; }
+  @keyframes riff-spin { to { transform: rotate(360deg); } }
   html body #view-artist #artist-hero { min-height: 0 !important; height: auto !important; }
   html body #view-artist #artist-hero .artist-hero-info { text-align: left !important; align-items: flex-start !important; width: 100% !important; }
   html body #view-artist #artist-hero .artist-title-wrap { justify-content: flex-start !important; }
