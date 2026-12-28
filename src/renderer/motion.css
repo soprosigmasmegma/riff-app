@@ -11,3 +11,20 @@
   #riff-update > div, #sp3:not([hidden]) .sp3-card { animation: riff-rise .26s cubic-bezier(.2, .8, .2, 1); }
   @keyframes riff-rise { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
 }
+
+/* Changing tabs: page slides in, its contents follow one after another, the tab icon bounces.
+   "translate" and "scale" never fight the transforms already on these elements. */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html body .riff-enter:not(#_) { --riff-from: 28px; animation: riff-page .3s cubic-bezier(.2, .8, .2, 1) backwards !important; }
+  html body .riff-enter.riff-back:not(#_) { --riff-from: -28px; }
+  html body .riff-enter :is(#sp-home > *, .track-row, .mobile-lib-card, .settings-nav-btn, .msx-tile):not(#_) { animation: riff-item .34s cubic-bezier(.2, .9, .3, 1.2) backwards !important; }
+  html body .riff-enter :is(#sp-home > *, .track-row, .mobile-lib-card, .settings-nav-btn, .msx-tile):nth-child(2):not(#_) { animation-delay: .03s !important; }
+  html body .riff-enter :is(#sp-home > *, .track-row, .mobile-lib-card, .settings-nav-btn, .msx-tile):nth-child(3):not(#_) { animation-delay: .06s !important; }
+  html body .riff-enter :is(#sp-home > *, .track-row, .mobile-lib-card, .settings-nav-btn, .msx-tile):nth-child(4):not(#_) { animation-delay: .09s !important; }
+  html body .riff-enter :is(#sp-home > *, .track-row, .mobile-lib-card, .settings-nav-btn, .msx-tile):nth-child(5):not(#_) { animation-delay: .12s !important; }
+  html body .riff-enter :is(#sp-home > *, .track-row, .mobile-lib-card, .settings-nav-btn, .msx-tile):nth-child(n+6):not(#_) { animation-delay: .15s !important; }
+  html body nav#mobile-bottom-nav .mobile-nav-btn.active > svg:not(#_) { animation: riff-pop .34s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes riff-page { from { opacity: 0; translate: var(--riff-from) 0; } }
+  @keyframes riff-item { from { opacity: 0; translate: 0 16px; } }
+  @keyframes riff-pop { 0% { scale: .6; } 60% { scale: 1.18; } 100% { scale: 1; } }
+}

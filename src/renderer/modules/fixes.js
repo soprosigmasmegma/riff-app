@@ -25,3 +25,30 @@
     if (t && t.id === 'riff-update' && !t.querySelector('button:disabled')) t.remove();
   });
 })();
+
+/* Tab changes: the new page slides in from the side you are heading to (styles in motion.css). */
+(function () {
+  'use strict';
+  var home = document.getElementById('view-discover');
+  if (!home) return;
+  var shown = 'view-discover', timer = 0, last = null;
+  function order(key) { return key === 'view-discover' ? 0 : key === 'view-library' ? 1 : key === 'search' ? 2 : 3; }
+  function check() {
+    var search = document.body.classList.contains('mobile-search-active');
+    var view = search ? document.getElementById('m-search-page') : document.querySelector('.content-view.active');
+    var key = search ? 'search' : view && view.id;
+    if (!view || key === shown) return;
+    var back = order(key) < order(shown);
+    shown = key;
+    clearTimeout(timer);
+    if (last) last.classList.remove('riff-enter', 'riff-back');
+    last = view;
+    void view.offsetWidth; // so coming back to the same page animates again
+    view.classList.add('riff-enter');
+    view.classList.toggle('riff-back', back);
+    timer = setTimeout(function () { view.classList.remove('riff-enter', 'riff-back'); }, 700);
+  }
+  var watch = new MutationObserver(check);
+  watch.observe(home.parentNode, { attributes: true, attributeFilter: ['class'], subtree: true });
+  watch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();

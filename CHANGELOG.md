@@ -2,6 +2,9 @@
 
 Newest first. Every version needs a section here or the build fails. The app shows these lines in its update pop-up.
 
+## 0.6.3
+- Animations when changing tabs: the page slides in, items follow one by one, the tab icon bounces
+
 ## 0.6.2
 - Back to the look from 0.5.3
 - Records still spin only while music plays, and spin up slowly at the start
